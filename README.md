@@ -234,6 +234,7 @@ work/boss-ai/
   - ① 설치 QR: 기본 대상 `우리동네 모아`(`?store={storeName}`) → **포스터 Canvas의 QR을 OpenCV로 실제 디코드해 URL 일치** · 옵션 순서(모아 → 사장님 AI → 직접 URL) · `사장님 AI`(?ref={storeId}) 디코드 일치 · 직접 URL 입력 시 빈 값 안내·다운로드 비활성 → URL 입력 후 디코드 일치 · 안내 문구 변경 즉시 포스터 반영·저장 · **포스터 PNG 다운로드(1080×1440 · 파일 속 QR 디코드 일치)** · 주소 복사(클립보드)
   - ② 스캔: 카메라 미지원/권한 거부(NotAllowedError 스텁) 시 폴백 안내 · **사진 파일 폴백**(BarcodeDetector 스텁 → 쿠폰 조회 → 사용 처리) · QR 없는 사진 안내 · 쿠폰 번호 직접 입력(`BA-XXXX-XXXX`·`BOSS-AI-COUPON:` 접두사 모두) → 쿠폰 조회 → 사용 처리 → 2/2 사용 완료·버튼 비활성·재스캔 시 `usedCount` 유지(중복 방지) · 없는 쿠폰 → 쿠폰 없음 · `http(s)` 링크 QR → 도메인·URL 미리보기 + 복사·열기 · 기타 값 → 원문 표시
   - 390×844 가로 넘침 0px · 콘솔 에러 0 / 980×2120 WebView `moa-wide-mobile` zoom 2.513 · 여백 0px · 포스터 디코드 일치 · 콘솔 에러 0
+- **라이브 15 / 15 통과** (`_verify/verify_store_qr_live.py` → `_verify/verify_store_qr_live_result.json`, https://chanho0223-cmyk.github.io/boss-ai/#store-qr · GitHub Pages `built` 확인 후 재검증): 390·980 모두 기본 대상 `우리동네 모아` 포스터 QR 디코드 일치 · 주소 복사 · 사장님 AI·직접 URL 전환 · 포스터 PNG 다운로드(파일 속 QR 일치) · 카메라 미지원 폴백 안내 · 쿠폰 직접 입력→사용 처리→재스캔 중복 차단 · 링크 QR 미리보기/열기 · 넘침 0 · 콘솔 에러 0
 
 ### 스크린샷 (`/workspace/browser/`)
 | 파일 | 내용 |

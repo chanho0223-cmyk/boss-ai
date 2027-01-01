@@ -1,0 +1,96 @@
+{
+ "passed": 15,
+ "total": 15,
+ "results": [
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 전체메뉴 → #store-qr 진입 · 기본 대상 = 우리동네 모아 손님 앱 주소 · 옵션 순서(모아→사장님 AI→직접 URL)",
+   "pass": true,
+   "detail": "{'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'opts': ['moa', 'boss', 'custom']}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 기본 안내 문구 \"{매장명} 고객님, QR 찍고 우리동네 모아 설치하세요!\"",
+   "pass": true,
+   "detail": "오리온 분식 고객님, QR 찍고 우리동네 모아 설치하세요!"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 인쇄용 포스터 QR 실제 디코드 = 우리동네 모아 설치 주소",
+   "pass": true,
+   "detail": "{'decoder': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'expect': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 설치 주소 복사 → 클립보드 일치",
+   "pass": true,
+   "detail": "https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 사장님 AI 대상 선택 → 주소·QR 디코드 일치",
+   "pass": true,
+   "detail": "{'url2': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo', 'dec': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo'}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 직접 URL 입력 → 주소 반영·포스터 QR 디코드 일치 (빈 값은 다운로드 비활성)",
+   "pass": true,
+   "detail": "{'dec': 'https://play.google.com/store/apps/details?id=com.orion.bossai'}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 인쇄용 포스터 PNG 다운로드(파일 속 QR 디코드 일치)",
+   "pass": true,
+   "detail": "{'file': '앱설치QR_오리온_분식.png', 'bytes': 81105, 'decoded': 'https://play.google.com/store/apps/details?id=com.orion.bossai'}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 카메라 미지원/권한 거부 시 폴백 안내(사진·직접 입력) + 카메라 화면 숨김",
+   "pass": true,
+   "detail": "이 브라우저에서는 실시간 카메라 QR 인식이 지원되지 않아요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요."
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 쿠폰 번호 직접 입력 → 쿠폰 조회(사용 가능) + 사용 처리 버튼",
+   "pass": true,
+   "detail": "🎟️ 💵 정액 할인 쿠폰사용 가능라이브 QR 테스트 쿠폰2,000원 할인사용기간 2027-01-01 ~ 2027-01-31 · 사용 0/1BA-46M3-6JZL✅ 쿠폰 사용 처리 (중복 방지)누르면 이 쿠폰을 사용 "
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: [사용 처리] → usedCount 1 · 1/1 사용 완료 · 버튼 비활성(중복 방지)",
+   "pass": true,
+   "detail": "{'used': 1, 'txt': '🎟️ 💵 정액 할인 쿠폰사용 완료라이브 QR 테스트 쿠폰2,000원 할인사용기간 2027-01-01 ~ 2027-01-31 · 사용 1/1BA-46M3-6JZL사용 완료 · 중복 '}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: 사용 완료 쿠폰 재스캔 → usedCount 1 유지(중복 차단)",
+   "pass": true,
+   "detail": "{'used': 1, 'btnDisabled': True}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브: http(s) 링크 QR → 안전 미리보기(example.com) + [열기] 새 탭",
+   "pass": true,
+   "detail": "{'domain': 'example.com', 'op': {'u': 'https://example.com/promo?from=qr', 't': '_blank', 'f': None}}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "라이브 390: 가로 넘침 0px · 콘솔 에러 0",
+   "pass": true,
+   "detail": "{'hz': {'overflow': 0, 'sw': 390, 'iw': 390}, 'errs': []}"
+  },
+  {
+   "tag": "LIVE QR 390",
+   "name": "스크린샷 browser/boss_ai_store_qr.png 저장(390px 라이브 인쇄용 설치 QR)",
+   "pass": true,
+   "detail": "{'w': 390, 'h': 1420, 'overflow': 0, 'target': 'moa', 'poster': True, 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
+  },
+  {
+   "tag": "LIVE QR 980",
+   "name": "라이브 980 WebView: moa-wide-mobile · zoom 2.3~2.7 · 여백 0px · 기본 우리동네 모아 QR 디코드 일치 · 넘침 0 · 콘솔 에러 0",
+   "pass": true,
+   "detail": "{'wv': {'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'hash': '#store-qr', 'overflow': 0, 'target': 'moa', 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'poster': True, 'scanCard': True}, 'dec': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'errs': []}"
+  }
+ ]
+}
