@@ -350,7 +350,7 @@
           <button type="button" class="hub-card" data-act="nav" data-route="ad-maker"><span class="hi" style="background:#EAF1FF">🎨</span><b>AI 광고 이미지</b><small>상품 사진·가격 그대로, 고화질 광고 PNG 제작</small></button>
           <button type="button" class="hub-card" data-act="nav" data-route="copy-writer"><span class="hi" style="background:#E7F7F0">📝</span><b>AI 홍보글 작성</b><small>블로그·인스타·문자 등 12개 채널 문구</small></button>
           <button type="button" class="hub-card" data-act="nav" data-route="shorts"><span class="hi" style="background:#FFF1E5">🎬</span><b>AI 쇼츠 제작</b><small>스토리보드·대본 미리보기 <span class="badge badge-orange">2단계</span></small></button>
-          <button type="button" class="hub-card" data-act="nav" data-route="sns"><span class="hi" style="background:#EFEBFF">📣</span><b>SNS 홍보</b><small>8개 채널 복사·다운로드, 예약은 <span class="badge badge-ext">외부 연동</span></small></button>
+          <button type="button" class="hub-card" data-act="nav" data-route="sns"><span class="hi" style="background:#EFEBFF">📣</span><b>SNS 홍보</b><small>투트랙(공식 채널 노출 + 내 계정 연결) · 구글 블로그·원터치 포함 8개 채널</small></button>
           <button type="button" class="hub-card" data-act="nav" data-route="sms"><span class="hi" style="background:#FDECF3">✉️</span><b>홍보 문자</b><small>광고 표시·수신거부 자동 삽입, 발송 <span class="badge badge-ext">외부 연동</span></small></button>
           <button type="button" class="hub-card" data-act="nav" data-route="coupons"><span class="hi" style="background:#FBF2DF">🎟️</span><b>할인 쿠폰</b><small>10종 쿠폰 발행 · QR · 사용 처리</small></button>
         </div>
@@ -506,10 +506,13 @@
       </div>
     </section>
 
-    <!-- ===================== SNS 홍보 ===================== -->
+    <!-- ===================== SNS 홍보 (투트랙) ===================== -->
     <section class="screen" id="screen-sns" data-route="sns">
       <div class="content">
-        <div class="notice notice-blue" style="margin-bottom:12px">
+        <div class="section-title" style="margin-top:2px"><h2>홍보 방식 선택</h2><span class="hint">투트랙 운영</span></div>
+        <div class="track-switch" id="snsTrackSwitch" role="tablist" aria-label="SNS 홍보 투트랙 선택"></div>
+        <div id="snsTrackPanel"></div>
+        <div class="notice notice-blue" style="margin:12px 0">
           <span class="ni">📣</span>
           <div><b>SNS 홍보</b> — 채널별로 문구를 복사하거나 광고 이미지를 다운로드해 바로 올릴 수 있어요. 예약 게시는 플랫폼 API 연동 후 자동 전송됩니다. <span class="badge badge-ext">외부 연동 필요</span></div>
         </div>
@@ -521,9 +524,9 @@
             <div class="field" style="margin-bottom:0"><label>&nbsp;</label><button type="button" class="btn btn-outline" data-act="sns-schedule">예약 등록 <span class="badge badge-ext">외부 연동</span></button></div>
           </div>
         </div>
-        <div class="section-title"><h2>채널별 홍보</h2><span class="hint">8개 채널</span></div>
+        <div class="section-title"><h2>채널별 홍보</h2><span class="hint">8개 채널 · 구글 블로그 포함</span></div>
         <div id="snsChannels"></div>
-        <div class="section-title"><h2>예약 대기열</h2><span class="hint" id="snsQueueCount">0건</span></div>
+        <div class="section-title"><h2>예약·신청 대기열</h2><span class="hint" id="snsQueueCount">0건</span></div>
         <div id="snsQueue"></div>
       </div>
     </section>

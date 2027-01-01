@@ -198,19 +198,40 @@
   var GRADE_MAP = {};
   CUSTOMER_GRADES.forEach(function (g) { GRADE_MAP[g.id] = g; });
 
-  // ---------- SNS 채널 8 ----------
+  // ---------- SNS 채널 8 (투트랙: 공식 대표 채널 + 내 계정 직접 연결) ----------
+  // api:true → 플랫폼 공식 API 연동 시 자동·예약 게시 가능 (트랙 B · 내 계정 직접 연결)
+  // official:true → 트랙 A(`사장님 AI` 공식 대표 채널) 자동 노출 대상
+  // oneTouch:true → 공식 글쓰기 API가 종료된 채널 — 원터치 복사 + 앱(블로그) 열기
   var SNS_CHANNELS = [
-    { id: 'blog', name: '네이버 블로그', emoji: '📝', color: '#03C75A', api: false, note: '예약 게시 미지원 — 복사해서 붙여넣기' },
-    { id: 'cafe', name: '네이버 카페', emoji: '💬', color: '#00A65A', api: false, note: '예약 게시 미지원 — 복사해서 올리기' },
-    { id: 'insta', name: '인스타그램', emoji: '📷', color: '#D62976', api: true, note: '비즈니스 계정 API 연동 시 예약 게시 가능' },
-    { id: 'facebook', name: '페이스북 페이지', emoji: '👍', color: '#1877F2', api: true, note: '페이지 API 연동 시 예약 게시 가능' },
-    { id: 'kakao', name: '카카오톡 채널', emoji: '💛', color: '#E6A800', api: true, note: '카카오 채널 API 연동 시 예약 발송 가능' },
-    { id: 'youtube', name: '유튜브 커뮤니티', emoji: '▶️', color: '#E52D27', api: false, note: '예약 게시 미지원 — 복사해서 올리기' },
-    { id: 'tiktok', name: '틱톡', emoji: '🎵', color: '#111827', api: false, note: '예약 게시 미지원 — 복사해서 올리기' },
-    { id: 'x', name: 'X (트위터)', emoji: '𝕏', color: '#0F1419', api: true, note: 'X API 연동 시 예약 게시 가능' }
+    { id: 'gblog', name: '구글 블로그 (Blogger)', short: '구글 블로그', emoji: '📘', color: '#4285F4', api: true, official: true, note: '공식 API 연동 시 자동 발행 · 구글/네이버 웹사이트 검색 등록 가능' },
+    { id: 'blog', name: '네이버 블로그', short: '네이버 블로그', emoji: '📝', color: '#03C75A', api: false, official: false, oneTouch: true, note: '공식 자동 발행 API 종료 — 원터치 복사 + 블로그 열기' },
+    { id: 'youtube', name: '유튜브 쇼츠', short: '유튜브', emoji: '▶️', color: '#E52D27', api: true, official: true, note: 'YouTube Data API 연동 시 쇼츠 예약 업로드 가능' },
+    { id: 'insta', name: '인스타그램 릴스', short: '인스타그램', emoji: '📷', color: '#D62976', api: true, official: true, note: '비즈니스 계정 Graph API 연동 시 예약 게시 가능' },
+    { id: 'tiktok', name: '틱톡', short: '틱톡', emoji: '🎵', color: '#111827', api: true, official: true, note: 'Content Posting API 심사·연동 시 예약 게시 가능' },
+    { id: 'facebook', name: '페이스북 페이지', short: '페이스북 페이지', emoji: '👍', color: '#1877F2', api: true, official: false, note: '페이지 Graph API 연동 시 예약 게시 가능' },
+    { id: 'cafe', name: '네이버 카페', short: '네이버 카페', emoji: '💬', color: '#00A65A', api: true, official: false, note: '네이버 개발자 앱 심사·연동 시 예약 게시 가능' },
+    { id: 'kakao', name: '카카오톡 채널', short: '카카오톡 채널', emoji: '💛', color: '#E6A800', api: true, official: false, note: '카카오 채널 API 연동 시 예약 발송 가능' }
   ];
   var SNS_MAP = {};
   SNS_CHANNELS.forEach(function (s) { SNS_MAP[s.id] = s; });
+
+  // ---------- SNS 투트랙 (2027-01-01 사용자 확정 — "두가지 같이") ----------
+  var SNS_TRACKS = [
+    {
+      id: 'A', tag: '트랙 A', tabName: '공식 채널 노출', tabSub: '무료·베이직 기본 제공',
+      name: '‘사장님 AI’ 공식 채널 노출', badge: '무료·베이직 기본 제공',
+      desc: '계정 연결 없이도 우리동네 공식 유튜브·인스타·틱톡·구글 블로그에 매장 소개를 신청할 수 있어요.',
+      channels: ['youtube', 'insta', 'tiktok', 'gblog'], cta: '공식 채널 소개 신청'
+    },
+    {
+      id: 'B', tag: '트랙 B', tabName: '내 계정 직접 연결', tabSub: '프리미엄 이상 권장',
+      name: '내 계정 직접 연결', badge: '프리미엄 이상 권장',
+      desc: '본인 유튜브·인스타·틱톡·페이스북 페이지·네이버 카페 계정을 1회 연결해 직접·예약 업로드해요.',
+      channels: ['youtube', 'insta', 'tiktok', 'facebook', 'cafe'], cta: '내 계정 연결하기'
+    }
+  ];
+  var SNS_TRACK_MAP = {};
+  SNS_TRACKS.forEach(function (t) { SNS_TRACK_MAP[t.id] = t; });
 
   // ---------- AI 상담 프리셋 ----------
   var CONSULT_PRESETS = [
@@ -491,7 +512,7 @@
     COPY_LENGTHS: COPY_LENGTHS, COPY_STYLES: COPY_STYLES,
     COUPON_TYPES: COUPON_TYPES, COUPON_TYPE_MAP: COUPON_TYPE_MAP,
     CUSTOMER_GRADES: CUSTOMER_GRADES, GRADE_MAP: GRADE_MAP,
-    SNS_CHANNELS: SNS_CHANNELS, SNS_MAP: SNS_MAP,
+    SNS_CHANNELS: SNS_CHANNELS, SNS_MAP: SNS_MAP, SNS_TRACKS: SNS_TRACKS, SNS_TRACK_MAP: SNS_TRACK_MAP,
     CONSULT_PRESETS: CONSULT_PRESETS,
     regionOf: regionOf,
     generateCopy: generateCopy,

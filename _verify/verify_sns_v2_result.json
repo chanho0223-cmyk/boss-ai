@@ -1,0 +1,216 @@
+{
+ "passed": 35,
+ "total": 35,
+ "results": [
+  {
+   "tag": "SNS 390",
+   "name": "#sns 진입 + 투트랙 스위처 2개 탭(트랙 A 기본 선택)",
+   "pass": true,
+   "detail": "[{'id': 'snsTrackA', 'txt': '트랙 A공식 채널 노출무료·베이직 기본 제공', 'sel': 'true', 'on': True, 'h': 96, 'w': 175}, {'id': 'snsTrackB', 'txt': '트랙 B내 계정 직접 연결프리미엄 이상 권장프리미엄 추천', 'sel': 'false', 'on': False, 'h': 96, 'w': 175}]"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 A 탭: 트랙 A · 공식 채널 노출 · 무료·베이직 기본 제공",
+   "pass": true,
+   "detail": "트랙 A공식 채널 노출무료·베이직 기본 제공"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 B 탭: 트랙 B · 내 계정 직접 연결 · (무료 요금제) 프리미엄 추천 배지",
+   "pass": true,
+   "detail": "트랙 B내 계정 직접 연결프리미엄 이상 권장프리미엄 추천"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "스위처 탭 터치 영역 44px 이상(높이 92·폭 160+)",
+   "pass": true,
+   "detail": "[(96, 175), (96, 175)]"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 A 패널: 설명 문구 정확 + 무료·베이직 기본 제공",
+   "pass": true,
+   "detail": "트랙 A‘사장님 AI’ 공식 채널 노출무료·베이직 기본 제공계정 연결 없이도 우리동네 공식 유튜브·인스타·틱톡·구글 블로그에 매장 소개를 신청할 수 있어요.▶️유튜브📷인스타그램🎵틱톡📘구글 블로그📣 공식 채널 소개 신청신청하면 아래 예약 대기열에 공식 채널 신청 상태로 기록돼요. (계정 연결 없이 무료·베이직 기본 제공)"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 A 공식 채널 칩 4종(유튜브·인스타그램·틱톡·구글 블로그)",
+   "pass": true,
+   "detail": "['▶️유튜브', '📷인스타그램', '🎵틱톡', '📘구글 블로그']"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 A 버튼: 공식 채널 소개 신청 (48px+)",
+   "pass": true,
+   "detail": "{'txt': '📣 공식 채널 소개 신청', 'h': 48}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 B 전환: 탭 선택 + 설명 문구 정확 + 계정 5종 칩",
+   "pass": true,
+   "detail": "['▶️유튜브', '📷인스타그램', '🎵틱톡', '👍페이스북 페이지', '💬네이버 카페']"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 B(무료 요금제): 프리미엄 추천 배지 + #pricing 바로가기 버튼",
+   "pass": true,
+   "detail": "{'selB': 'true', 'onB': True, 'panel': '트랙 B내 계정 직접 연결프리미엄 추천본인 유튜브·인스타·틱톡·페이스북 페이지·네이버 카페 계정을 1회 연결해 직접·예약 업로드해요.▶️유튜브📷인스타그램🎵틱톡👍페이스북 페이지💬네이버 카페🔗 내 계정 연결하기 외부 연동💎 프리미엄 요금제 보기프리미엄 이상 요금제에서 본인 계정을 1회 연결(OAuth)해 직접·예약 업로드할 수 있어요.', 'chips': ['▶️유튜브', '📷인스타그램', '🎵틱톡', '👍페이스북 페이지', '💬네이버 카페'], 'pricingBtn': '💎 프리미엄 요금제 보기', 'pricingRoute': 'pricing', 'badge': '프리미엄 추천', 'connectBtn': '🔗 내 계정 연결하기 외부 연동'}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "트랙 B [내 계정 연결하기] → 1회 연결(OAuth) 외부 연동 안내 시트",
+   "pass": true,
+   "detail": "내 계정 1회 연결 · 외부 연동 필요"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "#pricing 바로가기 버튼 → 요금제 화면 이동",
+   "pass": true,
+   "detail": "{'hash': '#pricing', 'active': 'screen-pricing'}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "뒤로 돌아와도 트랙 B 선택 유지(localStorage 저장)",
+   "pass": true,
+   "detail": "{'hash': '#sns', 'onB': True}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "공식 채널 소개 신청 → snsQueue에 kind:official · status \"공식 채널 신청\" 기록",
+   "pass": true,
+   "detail": "{'id': 'sq_z5y2b14ij', 'kind': 'official', 'status': '공식 채널 신청', 'text': '[사장님 AI 공식 채널] 오리온 분식 매장 소개 신청\\n· 노출 채널: 공식 유튜브 · 인스타그램 · 틱톡 · 구글 블로그\\n· 매장: 오리온 분식 / 경기 안산시 단원구 중앙대로 123 / 031-123-4567', 'date': '2027-01-01 14:19', 'createdAt': '2027-01-01T05:19:08.635Z'}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "신청 후 [운영 서버 연동 전 시뮬레이션] 1줄 안내 + 신청 완료 표시",
+   "pass": true,
+   "detail": "{'status': '✅ 신청 완료 · 2027-01-01 14:19[운영 서버 연동 전 시뮬레이션] 실제 공식 채널 노출은 운영 서버 연동 후 자동 반영됩니다.', 'toast': '공식 채널 소개를 신청했어요. [운영 서버 연동 전 시뮬레이션]'}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "예약·신청 대기열에 공식 채널 신청 카드 표시(1건)",
+   "pass": true,
+   "detail": "📣 2027-01-01 14:19공식 채널 신청삭제[사장님 AI 공식 채널] 오리온 분식 매장 소개 신청 · 노출 채널: 공식 유튜브 · 인스타그램 · 틱톡 · 구글 블로그 · 매장: 오리온 분식 / 경기 안산시 단원구 중앙대로 123 / 031-123-4567"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "공식 채널 소개 다시 신청해도 대기열 중복 없이 1건 유지",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "채널 카드 8개(구글 블로그 신규 포함)",
+   "pass": true,
+   "detail": "['gblog', 'blog', 'youtube', 'insta', 'tiktok', 'facebook', 'cafe', 'kakao']"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "구글 블로그 (Blogger) 카드: 공식 API 자동 발행·검색 등록 안내 + 예약 게시 버튼",
+   "pass": true,
+   "detail": "📘구글 블로그 (Blogger)공식 API 연동 시 자동 발행 · 구글/네이버 웹사이트 검색 등록 가능외부 연동📋 문구 복사🖼️ 이미지 저장🕒 예약 게시 외부 연동"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "네이버 블로그: 자동 API 종료 안내 + 원터치 [복사 + 블로그 열기] 버튼(예약 게시 없음)",
+   "pass": true,
+   "detail": "['sns-copy:📋 문구 복사', 'sns-dl:🖼️ 이미지 저장', 'sns-naver-open:⚡ 복사 + 블로그 열기']"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "모든 채널 카드에 문구 복사·이미지 저장 버튼",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "tag": "SNS 390",
+   "name": "자동 가능 채널 7개(구글 블로그·유튜브 쇼츠·인스타 릴스·틱톡·페북 페이지·네이버 카페·카카오 채널)에 예약 게시 [외부 연동]",
+   "pass": true,
+   "detail": "7"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "네이버 카페·카카오톡 채널 현실 안내(앱 심사·채널 API)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "tag": "SNS 390",
+   "name": "원터치 [복사 + 블로그 열기]: 현재 문구 클립보드 자동 복사",
+   "pass": true,
+   "detail": "국내산 등심 돈까스 9,900원 특가! (SNS v2 원터치 검증)\n\n📍 오리온 분식 · 경기 안산시 단원구 중앙대로 123 · 031-123-4567"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "원터치: https://blog.naver.com/ 새 탭 열기 + 안내 토스트",
+   "pass": true,
+   "detail": "{'opened': [{'u': 'https://blog.naver.com/', 't': '_blank', 'f': None}], 'toast': '홍보글을 복사했어요! 새 탭의 네이버 블로그 글쓰기에 붙여넣고 발행하세요.'}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "원터치: 입력이 비어 있으면 최근/기본 홍보글로 자동 복사",
+   "pass": true,
+   "detail": "오리온 분식 식당·맛집 소식을 전해드려요. 경기 안산시 단원구 중앙대로 123 031-123-4567 \n\n📍 오리온 분식 · 경기 안산시 단원구 중앙대로 123 · 031-123-4567"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "구글 블로그 예약 게시 → Blogger API 외부 연동 안내 시트",
+   "pass": true,
+   "detail": "구글 블로그 (Blogger) 예약 게시 · 외부 연동 필요"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "390px #sns 가로 넘침 0px",
+   "pass": true,
+   "detail": "{'scrollW': 390, 'clientW': 390, 'innerW': 390, 'bodyScrollW': 390, 'maxRight': 390, 'worst': 'DIV.content', 'overflow': 0}"
+  },
+  {
+   "tag": "SNS 390",
+   "name": "390px 콘솔 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "tag": "SNS 980 WebView",
+   "name": "980 WebView: moa-wide-mobile · zoom 2.3~2.7 · 오른쪽 여백 0px · #sns 표시",
+   "pass": true,
+   "detail": "{'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980}"
+  },
+  {
+   "tag": "SNS 980 WebView",
+   "name": "980 WebView: 스위처 2탭 · 채널 카드 8개(구글 블로그 포함) · 네이버 원터치 버튼",
+   "pass": true,
+   "detail": "{'tabs': [{'txt': '트랙 A공식 채널 노출무료·베이직 기본 제공', 'h': 242, 'w': 440}, {'txt': '트랙 B내 계정 직접 연결프리미엄 이상 권장프리미엄 추천', 'h': 242, 'w': 440}], 'cards': ['gblog', 'blog', 'youtube', 'insta', 'tiktok', 'facebook', 'cafe', 'kakao'], 'naverBtnH': 116}"
+  },
+  {
+   "tag": "SNS 980 WebView",
+   "name": "980 WebView: 트랙 B 전환(내 계정 직접 연결·프리미엄 추천)",
+   "pass": true,
+   "detail": "프리미엄 추천"
+  },
+  {
+   "tag": "SNS 980 WebView",
+   "name": "980 WebView: 공식 채널 신청 기록(status 공식 채널 신청) + 시뮬레이션 안내",
+   "pass": true,
+   "detail": "📣 2027-01-01 14:19공식 채널 신청삭제[사장님 AI 공식 채널] 오리온 분식 매장 소개 신청 · 노출 채널: 공식 유튜브 · 인스타그램 · 틱톡 · 구글 블로그 · 매장: 오리온 분식 / 경기 안산시 단"
+  },
+  {
+   "tag": "SNS 980 WebView",
+   "name": "980 WebView: 가로 넘침 0px · 콘솔 에러 0",
+   "pass": true,
+   "detail": "{'overflow': 0, 'errs': []}"
+  },
+  {
+   "tag": "SNS 1280 PC",
+   "name": "1280 PC: 데스크톱 레이아웃 · 스위처 2탭(넓은 카드) · 채널 카드 8개 · 가로 넘침 0px",
+   "pass": true,
+   "detail": "{'cls': 'desktop-layout', 'tabs': 2, 'tabW': 378, 'side': 'flex', 'cards': 8, 'gblog': True, 'overflow': 0, 'hash': '#sns'}"
+  },
+  {
+   "tag": "SNS 1280 PC",
+   "name": "1280 PC: 콘솔 에러 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

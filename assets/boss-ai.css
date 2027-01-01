@@ -238,8 +238,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .input::placeholder,.textarea::placeholder{color:#94A3B8;font-weight:600}
 .input[readonly]{background:#F1F5F9;color:var(--ink2)}
 .hint{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .row-2 .field{margin-bottom:0}
+.row-2 .btn{white-space:normal;flex-wrap:wrap;line-height:1.25;padding:6px 8px;text-align:center}
 .row-2 + .field{margin-top:14px}
 .inline-input{display:flex;gap:8px;align-items:center}
 .inline-input .input{flex:1}
@@ -491,6 +492,25 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sb-body .sbmeta{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:3px}
 
 /* ---------- SNS ---------- */
+.track-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.track-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:92px;padding:10px 11px;border-radius:14px;background:#fff;border:1.5px solid var(--line2);text-align:left;transition:all .12s;min-width:0}
+.track-tab:active{transform:scale(.98)}
+.track-tab .tt-tag{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.02em}
+.track-tab .tt-name{font-size:14.5px;font-weight:900;letter-spacing:-.035em;color:var(--ink);line-height:1.25;word-break:keep-all}
+.track-tab .tt-sub{font-size:11px;font-weight:700;color:var(--muted);line-height:1.3;letter-spacing:-.02em}
+.track-tab .tt-badge{margin-top:4px;font-size:10.5px;padding:1px 7px}
+.track-tab.on{background:var(--brand-l);border-color:var(--brand);box-shadow:0 6px 16px rgba(229,29,54,.16)}
+.track-tab.on .tt-tag,.track-tab.on .tt-name{color:var(--brand-d)}
+.track-card{margin-top:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-s)}
+.track-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.track-kicker{display:block;font-size:11.5px;font-weight:900;color:var(--brand);letter-spacing:.02em}
+.track-title{display:block;font-size:17px;font-weight:900;letter-spacing:-.035em;margin-top:1px;line-height:1.3}
+.track-desc{margin-top:8px;font-size:14px;font-weight:650;color:var(--ink2);line-height:1.55;letter-spacing:-.015em}
+.track-chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.track-ch{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 5px;border-radius:99px;background:#F8FAFC;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+.sns-ico.sns-ico-xs{width:22px;height:22px;border-radius:7px;font-size:11px}
+.track-status{margin-top:10px;padding:9px 11px;border-radius:11px;background:var(--green-l);color:#14532D;font-size:12.5px;font-weight:750;line-height:1.5}
+.track-status span{display:block;font-weight:650;color:#166534;margin-top:2px}
 .sns-card{display:block;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s)}
 .sns-card + .sns-card{margin-top:8px}
 .sns-top{display:flex;align-items:center;gap:11px}
@@ -500,6 +520,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sns-info small{display:block;font-size:11.5px;font-weight:650;color:var(--muted);margin-top:1px;line-height:1.35}
 .sns-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .sns-acts .btn{flex:1;min-height:42px;font-size:13px;padding:0 6px}
+.sns-onetouch-row{margin-top:6px}
+.sns-onetouch-row .btn{min-height:46px;font-size:14px}
+.sns-q-official{border-color:var(--brand-l2);background:#FFF9FA}
 
 /* ---------- 문자 ---------- */
 .msg-preview{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px;font-weight:650;line-height:1.6;white-space:pre-wrap;letter-spacing:-.015em;color:var(--ink2)}

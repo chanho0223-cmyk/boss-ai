@@ -1386,20 +1386,86 @@
   }
 
   // ==========================================================================
-  // SNS 홍보
+  // SNS 홍보 — 투트랙(트랙 A 공식 채널 노출 · 트랙 B 내 계정 직접 연결) + 채널별 카드
   // ==========================================================================
+  function snsTrack() {
+    if (ui.snsTrack !== 'A' && ui.snsTrack !== 'B') {
+      var saved = (sd().misc && sd().misc.snsTrack) || 'A';
+      ui.snsTrack = (saved === 'B') ? 'B' : 'A';
+    }
+    return ui.snsTrack;
+  }
+  function snsOfficialReq() {
+    var q = sd().snsQueue || [];
+    for (var i = 0; i < q.length; i++) if (q[i].kind === 'official') return q[i];
+    return null;
+  }
+  function renderSnsTrack() {
+    var sw = $('#snsTrackSwitch'), pn = $('#snsTrackPanel');
+    if (!sw || !pn) return;
+    var cur = snsTrack();
+    var plan = curPlan();
+    var planId = (plan && plan.id) || 'free';
+    var lowPlan = (planId === 'free' || planId === 'basic');
+    sw.innerHTML = D.SNS_TRACKS.map(function (t) {
+      var on = cur === t.id;
+      return '<button type="button" class="track-tab' + (on ? ' on' : '') + '" data-act="sns-track" data-track="' + t.id + '" role="tab" aria-selected="' + on + '" id="snsTrack' + t.id + '">' +
+        '<span class="tt-tag">' + esc(t.tag) + '</span>' +
+        '<b class="tt-name">' + esc(t.tabName) + '</b>' +
+        '<small class="tt-sub">' + esc(t.tabSub) + '</small>' +
+        (t.id === 'B' && lowPlan ? '<span class="badge badge-red tt-badge">프리미엄 추천</span>' : '') +
+        '</button>';
+    }).join('');
+    var t = D.SNS_TRACK_MAP[cur];
+    var chips = t.channels.map(function (id) {
+      var c = D.SNS_MAP[id]; if (!c) return '';
+      return '<span class="track-ch"><span class="sns-ico sns-ico-xs" style="background:' + c.color + '">' + c.emoji + '</span>' + esc(c.short || c.name) + '</span>';
+    }).join('');
+    if (cur === 'A') {
+      var req = snsOfficialReq();
+      pn.innerHTML = '<div class="track-card">' +
+        '<div class="track-head"><div><span class="track-kicker">' + esc(t.tag) + '</span><b class="track-title">' + esc(t.name) + '</b></div>' +
+        '<span class="badge badge-green" style="flex:none">' + esc(t.badge) + '</span></div>' +
+        '<p class="track-desc">' + esc(t.desc) + '</p>' +
+        '<div class="track-chs">' + chips + '</div>' +
+        '<button type="button" class="btn btn-primary btn-block" id="btnSnsOfficial" data-act="sns-official-request" style="margin-top:12px">📣 ' + esc(t.cta) + '</button>' +
+        (req
+          ? '<div class="track-status" id="snsOfficialStatus"><b>✅ 신청 완료</b> · ' + esc(String(req.date || '').replace('T', ' ')) + '<br><span>[운영 서버 연동 전 시뮬레이션] 실제 공식 채널 노출은 운영 서버 연동 후 자동 반영됩니다.</span></div>'
+          : '<p class="hint" style="margin-top:8px">신청하면 아래 예약 대기열에 <b>공식 채널 신청</b> 상태로 기록돼요. (계정 연결 없이 무료·베이직 기본 제공)</p>') +
+        '</div>';
+    } else {
+      pn.innerHTML = '<div class="track-card">' +
+        '<div class="track-head"><div><span class="track-kicker">' + esc(t.tag) + '</span><b class="track-title">' + esc(t.name) + '</b></div>' +
+        '<span class="badge ' + (lowPlan ? 'badge-red' : 'badge-orange') + '" id="snsTrackBBadge" style="flex:none">' + (lowPlan ? '프리미엄 추천' : esc(t.badge)) + '</span></div>' +
+        '<p class="track-desc">' + esc(t.desc) + '</p>' +
+        '<div class="track-chs">' + chips + '</div>' +
+        '<div class="btn-row" style="margin-top:12px">' +
+        '<button type="button" class="btn btn-primary" data-act="sns-connect">🔗 ' + esc(t.cta) + ' <span class="badge badge-ext">외부 연동</span></button>' +
+        (lowPlan ? '<button type="button" class="btn btn-light" id="btnSnsGoPricing" data-act="nav" data-route="pricing">💎 프리미엄 요금제 보기</button>' : '') +
+        '</div>' +
+        '<p class="hint" style="margin-top:8px">' + (lowPlan
+          ? '프리미엄 이상 요금제에서 본인 계정을 1회 연결(OAuth)해 직접·예약 업로드할 수 있어요.'
+          : '본인 계정을 1회 연결하면 연결한 계정으로 직접·예약 업로드할 수 있어요. (계정 비밀번호는 저장하지 않아요)') +
+        '</p></div>';
+    }
+  }
   function renderSns() {
     var box = $('#snsChannels'); if (!box) return;
+    renderSnsTrack();
     box.innerHTML = D.SNS_CHANNELS.map(function (c) {
-      return '<div class="sns-card">' +
+      var badge = c.api
+        ? '<span class="badge badge-ext" style="flex:none">외부 연동</span>'
+        : '<span class="badge badge-gray" style="flex:none">복사·다운로드</span>';
+      var acts = '<button type="button" class="btn btn-light btn-sm" data-act="sns-copy" data-ch="' + c.id + '">📋 문구 복사</button>' +
+        '<button type="button" class="btn btn-light btn-sm" data-act="sns-dl" data-ch="' + c.id + '">🖼️ 이미지 저장</button>';
+      if (c.api) acts += '<button type="button" class="btn btn-outline btn-sm" data-act="sns-api-sched" data-ch="' + c.id + '">🕒 예약 게시 <span class="badge badge-ext">외부 연동</span></button>';
+      var oneTouch = c.oneTouch
+        ? '<div class="sns-onetouch-row"><button type="button" class="btn btn-primary btn-sm btn-block" data-act="sns-naver-open" data-ch="' + c.id + '">⚡ 복사 + 블로그 열기</button></div>'
+        : '';
+      return '<div class="sns-card" data-ch="' + c.id + '">' +
         '<div class="sns-top"><span class="sns-ico" style="background:' + c.color + '">' + c.emoji + '</span>' +
-        '<div class="sns-info"><b>' + esc(c.name) + '</b><small>' + esc(c.note) + '</small></div>' +
-        (c.api ? '<span class="badge badge-ext" style="flex:none">외부 연동</span>' : '<span class="badge badge-gray" style="flex:none">복사·다운로드</span>') + '</div>' +
-        '<div class="sns-acts">' +
-        '<button type="button" class="btn btn-light btn-sm" data-act="sns-copy" data-ch="' + c.id + '">📋 문구 복사</button>' +
-        '<button type="button" class="btn btn-light btn-sm" data-act="sns-dl" data-ch="' + c.id + '">🖼️ 이미지 저장</button>' +
-        (c.api ? '<button type="button" class="btn btn-outline btn-sm" data-act="sns-api-sched" data-ch="' + c.id + '">🕒 예약 게시 <span class="badge badge-ext">외부 연동</span></button>' : '') +
-        '</div></div>';
+        '<div class="sns-info"><b>' + esc(c.name) + '</b><small>' + esc(c.note) + '</small></div>' + badge + '</div>' +
+        '<div class="sns-acts">' + acts + '</div>' + oneTouch + '</div>';
     }).join('');
     renderSnsQueue();
   }
@@ -1408,11 +1474,15 @@
     var q = sd().snsQueue || [];
     $('#snsQueueCount').textContent = q.length + '건';
     if (!q.length) {
-      box.innerHTML = '<div class="card empty" style="padding:20px 14px"><div class="ei">🕒</div>예약 대기 중인 글이 없어요.<br>문구와 일시를 정해 [예약 등록]을 눌러 보세요.</div>';
+      box.innerHTML = '<div class="card empty" style="padding:20px 14px"><div class="ei">🕒</div>신청·예약 대기 중인 글이 없어요.<br>공식 채널 소개를 신청하거나, 문구와 일시를 정해 [예약 등록]을 눌러 보세요.</div>';
       return;
     }
     box.innerHTML = q.map(function (s) {
-      return '<div class="copy-card" style="padding:12px 13px;margin-top:8px"><div class="copy-card-head"><b>🕒 ' + esc(String(s.date || '').replace('T', ' ')) + '</b><span style="display:flex;gap:5px;flex:none"><span class="badge badge-ext">연동 대기</span><button type="button" class="btn btn-ghost btn-xs" data-act="sns-queue-del" data-id="' + s.id + '">삭제</button></span></div><div class="hint" style="font-weight:600;line-height:1.5;white-space:pre-wrap">' + esc(s.text) + '</div></div>';
+      var official = (s.kind === 'official') || (s.status === '공식 채널 신청');
+      var badge = official
+        ? '<span class="badge badge-blue">' + esc(s.status || '공식 채널 신청') + '</span>'
+        : '<span class="badge badge-ext">연동 대기</span>';
+      return '<div class="copy-card' + (official ? ' sns-q-official' : '') + '" style="padding:12px 13px;margin-top:8px"><div class="copy-card-head"><b>' + (official ? '📣 ' : '🕒 ') + esc(String(s.date || '').replace('T', ' ')) + '</b><span style="display:flex;gap:5px;flex:none;align-items:center">' + badge + '<button type="button" class="btn btn-ghost btn-xs" data-act="sns-queue-del" data-id="' + s.id + '">삭제</button></span></div><div class="hint" style="font-weight:600;line-height:1.5;white-space:pre-wrap">' + esc(s.text) + '</div></div>';
     }).join('');
   }
   function snsComposeText(chId) {
@@ -2352,6 +2422,48 @@
     'sh-copy': copyShortsScript,
 
     // SNS
+    'sns-track': function (t) {
+      var v = t.getAttribute('data-track') === 'B' ? 'B' : 'A';
+      ui.snsTrack = v;
+      sd().misc.snsTrack = v;
+      save(); renderSnsTrack();
+    },
+    'sns-official-request': function () {
+      var st = curStore(); if (!st) return;
+      var d = sd();
+      var txt = '[사장님 AI 공식 채널] ' + st.name + ' 매장 소개 신청\n· 노출 채널: 공식 유튜브 · 인스타그램 · 틱톡 · 구글 블로그\n· 매장: ' + st.name + (st.address ? ' / ' + st.address : '') + (st.phone ? ' / ' + st.phone : '');
+      var req = snsOfficialReq();
+      if (req) {
+        req.text = txt; req.date = nowStr(); req.status = '공식 채널 신청'; req.kind = 'official'; req.createdAt = new Date().toISOString();
+      } else {
+        d.snsQueue.unshift({ id: uid('sq'), kind: 'official', status: '공식 채널 신청', text: txt, date: nowStr(), createdAt: new Date().toISOString() });
+        if (d.snsQueue.length > 20) d.snsQueue.length = 20;
+      }
+      save(); renderSns();
+      toast('공식 채널 소개를 신청했어요. [운영 서버 연동 전 시뮬레이션]', 'ok');
+    },
+    'sns-connect': function () {
+      var t = D.SNS_TRACK_MAP.B;
+      var rows = t.channels.map(function (id) {
+        var c = D.SNS_MAP[id]; if (!c) return '';
+        return '<div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px dashed var(--line)"><span class="sns-ico sns-ico-xs" style="background:' + c.color + ';flex:none">' + c.emoji + '</span><span style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(c.name) + '</b><br><span class="hint">' + esc(c.note) + '</span></span></div>';
+      }).join('');
+      openSheet({
+        title: '내 계정 1회 연결 · 외부 연동 필요',
+        body: '<p><b>프리미엄 이상 권장</b> — 본인 계정을 OAuth로 1회 연결하면 연결한 계정으로 직접·예약 업로드해요.</p><div style="margin:10px 0">' + rows + '</div><p class="hint">계정 비밀번호는 저장하지 않으며, 플랫폼 로그인 화면에서 권한만 승인받습니다. 지금은 <b>[외부 연동 필요]</b> 단계예요.</p>',
+        foot: '<button type="button" class="btn btn-primary" data-act="close-sheet">확인</button>'
+      });
+    },
+    'sns-naver-open': function (t) {
+      var ch = t.getAttribute('data-ch') || 'blog';
+      var text = snsComposeText(ch);
+      copyText(text).then(function (ok) {
+        var w = null;
+        try { w = window.open('https://blog.naver.com/', '_blank'); if (w) { try { w.opener = null; } catch (e) {} } } catch (e) { w = null; }
+        if (ok) toast(w ? '홍보글을 복사했어요! 새 탭의 네이버 블로그 글쓰기에 붙여넣고 발행하세요.' : '홍보글을 복사했어요. 새 탭이 차단되면 blog.naver.com 을 열어 붙여넣어 주세요.', 'ok');
+        else toast('복사에 실패했어요. [문구 복사] 버튼을 눌러 주세요.', 'err');
+      });
+    },
     'sns-from-copy': function () {
       var latest = (sd().copies || [])[0];
       if (ui.cwResult && ui.cwResult.outputs[0]) { $('#snsText').value = ui.cwResult.outputs[0].full; toast('방금 만든 홍보글을 불러왔어요.'); return; }
