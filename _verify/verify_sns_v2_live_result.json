@@ -1,0 +1,78 @@
+{
+ "passed": 12,
+ "total": 12,
+ "results": [
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브 #sns: 투트랙 스위처 2탭(트랙 A 기본) + 트랙 A 설명·공식 채널 4종·공식 채널 소개 신청 버튼",
+   "pass": true,
+   "detail": "{'tabs': [{'id': 'snsTrackA', 'txt': '트랙 A공식 채널 노출무료·베이직 기본 제공', 'on': True, 'sel': 'true', 'h': 96}, {'id': 'snsTrackB', 'txt': '트랙 B내 계정 직접 연결프리미엄 이상 권장프리미엄 추천', 'on': False, 'sel': 'false', 'h': 96}], 'chips': ['유튜브', '인스타그램', '틱톡', '구글 블로그']}"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 무료 요금제 트랙 B 탭에 프리미엄 추천 배지",
+   "pass": true,
+   "detail": "트랙 B내 계정 직접 연결프리미엄 이상 권장프리미엄 추천"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 트랙 B 전환(설명·프리미엄 추천·#pricing 버튼)",
+   "pass": true,
+   "detail": "프리미엄 추천"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 트랙 B 프리미엄 요금제 버튼 → #pricing 이동",
+   "pass": true,
+   "detail": "#pricing"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 공식 채널 소개 신청 → snsQueue 기록(status 공식 채널 신청) + [운영 서버 연동 전 시뮬레이션]",
+   "pass": true,
+   "detail": "[사장님 AI 공식 채널] 오리온 분식 매장 소개 신청\n· 노출 채널: 공식 유튜브 · 인스타그램 · 틱톡 · 구글 블로그\n· 매장: 오리온 분식 / 경기 안산시 단원구 중앙대로 123 / 031-123-4567"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 구글 블로그(Blogger) 카드 + 예약 게시 [외부 연동]",
+   "pass": true,
+   "detail": "['gblog', 'blog', 'youtube', 'insta', 'tiktok', 'facebook', 'cafe', 'kakao']"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 네이버 블로그 원터치 [복사 + 블로그 열기] 버튼(예약 게시 없음) + 자동 가능 7채널 예약 게시",
+   "pass": true,
+   "detail": "['sns-copy:📋 문구 복사', 'sns-dl:🖼️ 이미지 저장', 'sns-naver-open:⚡ 복사 + 블로그 열기']"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브: 원터치 → 클립보드 자동 복사 + https://blog.naver.com/ 새 탭 + 안내 토스트",
+   "pass": true,
+   "detail": "{'clip': '국내산 등심 돈까스 9,900원 특가! (라이브 원터치 검증)\\n\\n📍 오리온 분식 · 경기 안산시 단원구 중앙대로 123 · 031-123-456', 'opened': [{'u': 'https://blog.naver.com/', 't': '_blank', 'f': None}], 'toast': '홍보글을 복사했어요! 새 탭의 네이버 블로그 글쓰기에 붙여넣고 발행하세요.'}"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "라이브 390: 가로 넘침 0px · 콘솔 에러 0",
+   "pass": true,
+   "detail": "{'hz': {'overflow': 0, 'sw': 390, 'iw': 390}, 'errs': []}"
+  },
+  {
+   "tag": "LIVE SNS 390",
+   "name": "스크린샷 browser/boss_ai_sns_v2.png 저장(390px 라이브)",
+   "pass": true,
+   "detail": "{'w': 390, 'h': 1500, 'overflow': 0, 'hasGblog': True, 'hasNaver': True, 'navBottom': 1433, 'docH': 2846}"
+  },
+  {
+   "tag": "LIVE SNS 980",
+   "name": "라이브 980 WebView: moa-wide-mobile · zoom 2.3~2.7 · 오른쪽 여백 0px · 스위처 2탭 · 구글 블로그·네이버 원터치",
+   "pass": true,
+   "detail": "{'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'rightGap': -0.0, 'tabs': 2, 'cards': ['gblog', 'blog', 'youtube', 'insta', 'tiktok', 'facebook', 'cafe', 'kakao'], 'naverBtn': '⚡ 복사 + 블로그 열기', 'hash': '#sns', 'overflow': 0}"
+  },
+  {
+   "tag": "LIVE SNS 980",
+   "name": "라이브 980 WebView: 트랙 B 전환 + 공식 채널 신청 기록 + 시뮬레이션 안내 · 넘침 0 · 콘솔 에러 0",
+   "pass": true,
+   "detail": "{'status': '공식 채널 신청', 'overflow': 0, 'errs': []}"
+  }
+ ]
+}

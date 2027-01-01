@@ -221,6 +221,8 @@ work/boss-ai/
 - 스크립트: `work/boss-ai/_verify/verify_sns_v2.py` · 결과: `work/boss-ai/_verify/verify_sns_v2_result.json`
 - **390×844**: 투트랙 스위처 2탭(트랙 A 기본 · 트랙 B `프리미엄 추천` 배지) → 트랙 A 설명·공식 채널 4종 칩·`공식 채널 소개 신청` → 클릭 시 `snsQueue`에 `kind:official`·`status:'공식 채널 신청'` 기록 + `[운영 서버 연동 전 시뮬레이션]` 안내(재신청 시 중복 없이 갱신) → 트랙 B 전환·`#pricing` 바로가기·복귀 시 선택 유지 → 구글 블로그(Blogger) 카드·`예약 게시 [외부 연동]` → 네이버 블로그 `복사 + 블로그 열기`(클립보드 자동 복사 + `https://blog.naver.com/` 새 탭 + 토스트, 빈 입력 시 최근/기본 홍보글 폴백) → 가로 넘침 0px · 콘솔 에러 0
 - **980×2120 Android WebView**: `moa-wide-mobile` zoom 2.513 · 오른쪽 여백 0px · 트랙 A/B 전환 · 구글 블로그 카드 · 네이버 원터치 버튼(44px+) · 공식 채널 신청 기록 · 넘침 0 · 콘솔 에러 0
+- **1280×800 PC**: `desktop-layout` · 스위처 2탭(378px 카드) · 채널 카드 8개(구글 블로그 포함) · 가로 넘침 0px · 콘솔 에러 0
+- **결과: 로컬 35 / 35 통과** (`_verify/verify_sns_v2_result.json`)<br>**라이브 12 / 12 통과** (`_verify/verify_sns_v2_live.py` → `_verify/verify_sns_v2_live_result.json`, https://chanho0223-cmyk.github.io/boss-ai/#sns · GitHub Pages `built` 확인 후 재검증, 390·980 동일 항목 + 원터치 클립보드 복사·`https://blog.naver.com/` 새 탭)
 
 ### 스크린샷 (`/workspace/browser/`)
 | 파일 | 내용 |
