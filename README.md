@@ -208,6 +208,13 @@ work/boss-ai/
   - 980×2120 Android WebView: `moa-wide-mobile` 활성·zoom 2.513·오른쪽 여백 0px·모바일 레이아웃 유지·콘솔 에러 0
   - 1280×800 PC: 사이드바·3단 배치(본문 + AI 추천/이용량/오늘 일정)·하단탭 숨김·관리자 대시보드(지표 8종+비용 5종+그래프)·회원 검색/요금제 변경/이용 제한·요금제 수정 → 본 앱 `#pricing` 반영·공지 등록 → 앱 홈 반영·단가 수정 → **CSV 4종 실제 다운로드(UTF-8 BOM)**
 
+### 배포 후 라이브 검증 (`_verify/verify_live.py`, https://chanho0223-cmyk.github.io/boss-ai/)
+- **결과: 14 / 14 통과 · 콘솔 에러 0** (`_verify/verify_live_result.json`)
+  - 390: 라이브 스플래시 → 체험 계정 홈(3열 메뉴·하단 5탭·넘침 0) → 광고 이미지 Canvas 1080×1080(한도 1/3) → 홍보글 2채널(1/5) → 쿠폰 발행·QR 실제 디코드 일치 → 요금제 4종·프리미엄 추천
+  - 1280: PC 3단 레이아웃 → 관리자 대시보드(지표 8·비용 5·그래프 12·샘플 띠) → CSV 다운로드 → 요금제 수정(베이직 10,900원/이미지 17회)이 앱 `#pricing`에 반영
+  - 980 WebView: `moa-wide-mobile` zoom 2.513 · 오른쪽 여백 0px · 사이드바 숨김
+- 배포 위치: `main` + `gh-pages` 두 브랜치 모두 푸시, GitHub Pages는 `gh-pages`(/) 에서 제공 중
+
 ### 스크린샷 (`/workspace/browser/`)
 | 파일 | 내용 |
 |---|---|

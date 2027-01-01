@@ -1,0 +1,90 @@
+{
+ "passed": 14,
+ "total": 14,
+ "results": [
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 스플래시(공식 아이콘 로드)",
+   "pass": true,
+   "detail": "{'display': 'flex', 'img': 512, 'title': '사장님 AI', 'foot': '주식회사 오리온웍스ORION WORKS'}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 홈 9개 영역·3열 메뉴·하단 5탭·넘침 0",
+   "pass": true,
+   "detail": "{'hash': '#home', 'nav': ['홈', 'AI 제작', '고객관리', '매출', '전체메뉴'], 'aiCols': 3, 'opsCols': 3, 'banner': '사장님 AI 매장 홍보 사진 한 장으로 시작하는AI 매장 홍보 광고부터 홍보글까지 간편하게! AI 홍보물 만들기 🎨', 'welcome': '사장님, 안녕하세요!🍚 오리온 분식 무료회원 체험 사장님님남은 AI 이용량무료 요금제5회홍보글3회광고 이미지0편쇼츠0건문자💡 오늘의 AI 추', 'overflow': 0, 'icon': 192}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 광고 이미지 Canvas 생성(1080×1080) + 한도 1/3",
+   "pass": true,
+   "detail": "{'w': 1080, 'h': 1080, 'min': 44, 'max': 255, 'hint': '이번 달 사용 1/3회 · 무료 요금제'}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 홍보글 생성(2채널) + 한도 1/5",
+   "pass": true,
+   "detail": "{'n': 2, 'hint': '이번 달 사용 1/5회 · 무료 요금제'}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 쿠폰 발행 + QR 디코드 일치",
+   "pass": true,
+   "detail": "{'decoded': 'BOSS-AI-COUPON:BA-9JYN-RSJJ', 'code': 'BA-9JYN-RSJJ'}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 요금제 4종 · 프리미엄 추천",
+   "pass": true,
+   "detail": "{'cards': 4, 'reco': '프리미엄 추천'}"
+  },
+  {
+   "tag": "LIVE 390",
+   "name": "라이브 모바일 콘솔 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "tag": "LIVE 1280",
+   "name": "라이브 PC 3단 레이아웃(사이드바+보조영역)",
+   "pass": true,
+   "detail": "{'side': 'flex', 'aside': 'flex', 'cls': 'desktop-layout', 'overflow': 0}"
+  },
+  {
+   "tag": "LIVE 1280",
+   "name": "라이브 관리자 대시보드(지표 8·비용 5·그래프 12·샘플 띠)",
+   "pass": true,
+   "detail": "{'kpis': 8, 'costs': 5, 'chart': 12, 'bar': True}"
+  },
+  {
+   "tag": "LIVE 1280",
+   "name": "라이브 관리자 CSV 다운로드",
+   "pass": true,
+   "detail": "{'file': 'boss_ai_members_2027-01-01.csv', 'bytes': 8313, 'bom': True, 'rows': 69}"
+  },
+  {
+   "tag": "LIVE 1280",
+   "name": "라이브: 관리자 요금제 수정 → 앱 #pricing 반영(10,900원·월 17회)",
+   "pass": true,
+   "detail": "무료 현재 이용 중가볍게 체험해 보세요0원AI 홍보글월 5회AI 광고 이미지월 3회AI 쇼츠—홍보 문자—현재 이용 중베이직매장 홍보를 본격적으로10,900원 / 월AI 홍보글월 30회AI 광고 이미지월 17회AI 쇼츠월 2편홍보 문자월 50건이 요금제로 변경프리미엄 추천가장 많이 선택하"
+  },
+  {
+   "tag": "LIVE 1280",
+   "name": "라이브 PC 콘솔 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "tag": "LIVE 980",
+   "name": "라이브 980 WebView 꽉 찬 화면(여백 0·zoom 2.5·사이드바 숨김)",
+   "pass": true,
+   "detail": "{'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'navRight': 980, 'rightGap': -0.0, 'pts': [True, True, True, True], 'overflow': 0, 'side': 'none'}"
+  },
+  {
+   "tag": "LIVE 980",
+   "name": "라이브 WebView 콘솔 에러 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

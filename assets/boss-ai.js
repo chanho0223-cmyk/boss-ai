@@ -545,6 +545,7 @@
     var dateTxt = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][now.getDay()] + ')';
     var plan = curPlan(), u = usage();
     var uName = curUser() ? (curUser().name || '사장님') : '사장님';
+    var nameTxt = uName.slice(-1) === '님' ? uName : uName + '님';
     var gradeTxt = plan.name === '무료' ? '무료회원' : plan.name + '회원';
 
     // 2) 회원 환영 및 이용 상태
@@ -555,7 +556,7 @@
     }).join('');
     $('#homeWelcome').innerHTML =
       '<div class="welcome-top"><div><div class="welcome-hi">사장님, 안녕하세요!</div>' +
-      '<div class="welcome-store">' + cat.emoji + ' ' + esc(st.name) + ' <span class="badge badge-blue">' + esc(gradeTxt) + '</span> <span class="hint">' + esc(uName) + '님</span></div></div></div>' +
+      '<div class="welcome-store">' + cat.emoji + ' ' + esc(st.name) + ' <span class="badge badge-blue">' + esc(gradeTxt) + '</span> <span class="hint">' + esc(nameTxt) + '</span></div></div></div>' +
       '<div class="welcome-usage"><div class="ul"><span>남은 AI 이용량</span><span>' + esc(plan.name) + ' 요금제</span></div><div class="usage-chips">' + remainHtml + '</div></div>' +
       '<div class="welcome-tip"><b>💡 오늘의 AI 추천 홍보</b>' + esc(tip) + '</div>' +
       '<div class="welcome-acts"><button type="button" class="btn btn-light btn-sm" data-act="nav" data-route="pricing">요금제 확인</button><button type="button" class="btn btn-outline btn-sm" data-act="hero-copy">추천 홍보글 만들기</button></div>';
