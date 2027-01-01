@@ -524,6 +524,23 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sns-onetouch-row .btn{min-height:46px;font-size:14px}
 .sns-q-official{border-color:var(--brand-l2);background:#FFF9FA}
 
+/* ---------- 앱 설치 QR · QR 스캔 ---------- */
+.qr-preview-frame{margin-top:12px;display:flex;justify-content:center}
+.qr-preview-frame canvas{width:100%;max-width:340px;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow-s);background:#fff}
+.qr-cam-wrap{margin-bottom:10px;border-radius:14px;overflow:hidden;background:#0F172A;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.qr-cam-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.qr-res-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s);padding:14px}
+.qr-res-card + .qr-res-card{margin-top:10px}
+.qr-res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.qr-res-head b{font-size:15px;font-weight:900;letter-spacing:-.03em}
+.qr-res-name{font-size:17px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.qr-res-benefit{margin-top:3px;font-size:15px;font-weight:850;color:var(--brand-d);letter-spacing:-.025em}
+.qr-res-meta{margin-top:7px;font-size:12.5px;font-weight:650;color:var(--muted);line-height:1.5}
+.qr-res-code{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--ink2);font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
+.qr-res-acts{margin-top:11px}
+.qr-link-domain{font-size:18px;font-weight:900;letter-spacing:-.03em;color:var(--ink);word-break:break-all}
+.qr-res-card .copy-body{margin-top:8px;max-height:140px}
+
 /* ---------- 문자 ---------- */
 .msg-preview{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px;font-weight:650;line-height:1.6;white-space:pre-wrap;letter-spacing:-.015em;color:var(--ink2)}
 .msg-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}

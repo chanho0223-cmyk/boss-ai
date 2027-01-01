@@ -569,6 +569,10 @@
     <!-- ===================== 할인 쿠폰 ===================== -->
     <section class="screen" id="screen-coupons" data-route="coupons">
       <div class="content">
+        <div class="btn-row" style="margin-bottom:12px">
+          <button type="button" class="btn btn-outline" data-act="qr-open" data-focus="scan">📷 QR 스캔</button>
+          <button type="button" class="btn btn-light" data-act="qr-open" data-focus="install">📱 앱 설치 QR</button>
+        </div>
         <div class="card" style="padding:15px 14px">
           <div class="section-title" style="margin-top:0"><h2>쿠폰 종류</h2><span class="hint">10종</span></div>
           <div class="chip-grid-20" id="couponTypeGrid" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -597,6 +601,70 @@
       </div>
     </section>
 
+    <!-- ===================== 앱 설치 QR · QR 스캔 ===================== -->
+    <section class="screen" id="screen-store-qr" data-route="store-qr">
+      <div class="content">
+        <div class="notice notice-blue" style="margin-bottom:12px">
+          <span class="ni">📱</span>
+          <div><b>앱 설치 QR · 스캔</b> — 매장에 붙일 <b>손님용 앱 설치 QR 포스터</b>를 만들고, 손님이 보여 주는 <b>쿠폰 QR</b>을 카메라로 스캔해 바로 사용 처리할 수 있어요.</div>
+        </div>
+
+        <div class="card" id="sqrInstallCard" style="padding:15px 14px">
+          <div class="section-title" style="margin-top:0"><h2>① 손님용 앱 설치 QR</h2><span class="badge badge-blue">인쇄용 포스터</span></div>
+          <div class="field">
+            <label for="sqrTarget">QR에 담을 주소</label>
+            <select class="select" id="sqrTarget">
+              <option value="moa">우리동네 모아 손님 앱 설치 주소 (기본)</option>
+              <option value="boss">사장님 AI 앱 설치 주소</option>
+              <option value="custom">직접 URL 입력 (스토어 링크 등)</option>
+            </select>
+          </div>
+          <div class="field" id="sqrCustomWrap" hidden>
+            <label for="sqrCustomUrl">직접 URL <span class="opt">https:// 로 시작</span></label>
+            <input class="input" id="sqrCustomUrl" type="url" inputmode="url" placeholder="예: https://play.google.com/store/apps/details?id=...">
+          </div>
+          <div class="field">
+            <label for="sqrMsg">안내 문구</label>
+            <input class="input" id="sqrMsg" maxlength="60" placeholder="매장명 고객님, QR 찍고 우리동네 모아 설치하세요!">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="sqrUrl">QR에 들어가는 설치 주소</label>
+            <input class="input" id="sqrUrl" readonly>
+            <p class="hint" id="sqrUrlHint" hidden></p>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button type="button" class="btn btn-light" data-act="sqr-copy-url">📋 주소 복사</button>
+            <button type="button" class="btn btn-light" data-act="sqr-share-url">📤 공유</button>
+          </div>
+          <div class="qr-preview-frame"><canvas id="sqrPoster" width="1080" height="1440" aria-label="손님용 앱 설치 QR 포스터 미리보기"></canvas></div>
+          <button type="button" class="btn btn-primary btn-block" id="btnSqrPoster" data-act="sqr-download" style="margin-top:12px;min-height:52px">⬇️ 인쇄용 포스터 PNG 다운로드 (고화질)</button>
+          <p class="hint" style="text-align:center;margin-top:6px">1080×1440 고화질 PNG · 매장 입구·카운터에 인쇄해 붙여 보세요.</p>
+        </div>
+
+        <div class="card" id="sqrScanCard" style="padding:15px 14px">
+          <div class="section-title" style="margin-top:0"><h2>② QR 스캔 (쿠폰 확인)</h2><span class="badge badge-ext">카메라 · 사진 · 직접 입력</span></div>
+          <div class="qr-cam-wrap" id="sqrCamWrap" hidden><video id="sqrVideo" playsinline muted></video></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnSqrScan" data-act="sqr-scan-start">📷 카메라로 QR 스캔</button>
+            <button type="button" class="btn btn-outline" id="btnSqrScanStop" data-act="sqr-scan-stop" hidden>⏹ 스캔 중지</button>
+          </div>
+          <p class="hint" id="sqrScanHint" style="margin-top:8px"></p>
+          <div class="btn-row" style="margin-top:8px">
+            <button type="button" class="btn btn-light" data-act="sqr-photo">🖼️ QR 사진 파일로 확인</button>
+            <input type="file" id="sqrPhotoInput" accept="image/*" hidden>
+          </div>
+          <div class="field" style="margin-top:12px;margin-bottom:0">
+            <label for="sqrManual">또는 쿠폰 번호 직접 입력</label>
+            <div class="inline-input">
+              <input class="input" id="sqrManual" placeholder="BA-XXXX-XXXX">
+              <button type="button" class="btn btn-outline" data-act="sqr-manual" style="flex:none">확인</button>
+            </div>
+          </div>
+          <div id="sqrResult" hidden style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== 단골고객 관리 ===================== -->
     <section class="screen" id="screen-customers" data-route="customers">
       <div class="content">
@@ -611,6 +679,11 @@
     <!-- ===================== 매장 관리 ===================== -->
     <section class="screen" id="screen-store-manage" data-route="store-manage">
       <div class="content">
+        <div class="card" style="padding:12px 13px;margin-bottom:12px;display:flex;align-items:center;gap:11px">
+          <span class="sns-ico" style="background:#E51D36;flex:none">📱</span>
+          <div style="flex:1;min-width:0"><b style="font-size:14.5px;font-weight:850;letter-spacing:-.025em">앱 설치 QR · 스캔</b><div class="hint">손님용 앱 설치 QR 포스터 만들기 · 쿠폰 QR 스캔</div></div>
+          <button type="button" class="btn btn-light btn-sm" data-act="qr-open" data-focus="install" style="flex:none">열기</button>
+        </div>
         <form id="smForm" novalidate>
           <div class="card" style="padding:15px 14px">
             <div class="section-title" style="margin-top:0"><h2>매장 기본정보</h2></div>
@@ -887,6 +960,7 @@
           <div class="menu-group-grid">
             <button type="button" class="menu-mini" data-act="nav" data-route="customers"><span class="mi">👥</span>단골 관리</button>
             <button type="button" class="menu-mini" data-act="nav" data-route="store-manage"><span class="mi">🏪</span>매장 관리</button>
+            <button type="button" class="menu-mini" data-act="nav" data-route="store-qr"><span class="mi">📱</span>앱 설치 QR<small>스캔 포함</small></button>
             <button type="button" class="menu-mini" data-act="nav" data-route="reservations"><span class="mi">📅</span>예약 관리</button>
             <button type="button" class="menu-mini" data-act="nav" data-route="sales"><span class="mi">📊</span>매출 분석</button>
             <button type="button" class="menu-mini" data-act="nav" data-route="local-promo"><span class="mi">📍</span>동네 홍보<small>연동 예정</small></button>

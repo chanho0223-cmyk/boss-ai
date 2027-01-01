@@ -158,6 +158,7 @@
     calMonth: null, calSelDate: null,
     salesTab: 'daily',
     consultLog: [],
+    sqrScan: null, sqrScanning: false, sqrStream: null, sqrTimer: null, sqrFocus: null,
     smPhoto: null, smBizType: 'individual',
     custEditId: null, blockedShown: false,
     su: { step: 1, name: '', phone: '', code: '', codeSent: false, bizType: 'individual', bizNo: '', storeName: '', ownerName: '', address: '', storePhone: '', homepage: '', catId: null, photo: null, open: '09:00', close: '18:00', holiday: '', agree1: false, agree2: false }
@@ -263,10 +264,10 @@
   // ==========================================================================
   // 라우터
   // ==========================================================================
-  var ROUTES = ['auth', 'signup', 'store', 'home', 'menu', 'create', 'ad-maker', 'copy-writer', 'shorts', 'sns', 'sms', 'coupons', 'customers', 'store-manage', 'reservations', 'sales', 'local-promo', 'ai-consult', 'pricing', 'settings'];
-  var PARENT = { signup: 'auth', menu: 'home', create: 'home', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'home', 'store-manage': 'menu', reservations: 'customers', sales: 'home', 'local-promo': 'home', 'ai-consult': 'home', pricing: 'menu', settings: 'menu' };
-  var TAB_OF = { home: 'home', create: 'create', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'customers', reservations: 'customers', sales: 'sales', menu: 'menu', settings: 'menu', 'store-manage': 'menu', pricing: 'menu', 'local-promo': 'home', 'ai-consult': 'home' };
-  var TITLES = { signup: '회원가입', menu: '전체메뉴', create: 'AI 제작', 'ad-maker': 'AI 광고 만들기', 'copy-writer': 'AI 홍보글 작성', shorts: 'AI 쇼츠 제작', sns: 'SNS 홍보', sms: '홍보 문자', coupons: '할인 쿠폰', customers: '단골고객 관리', 'store-manage': '매장 관리', reservations: '예약 관리', sales: '매출 분석', 'local-promo': '우리동네 홍보', 'ai-consult': 'AI 상담', pricing: '요금제·결제', settings: '설정' };
+  var ROUTES = ['auth', 'signup', 'store', 'home', 'menu', 'create', 'ad-maker', 'copy-writer', 'shorts', 'sns', 'sms', 'coupons', 'customers', 'store-manage', 'store-qr', 'reservations', 'sales', 'local-promo', 'ai-consult', 'pricing', 'settings'];
+  var PARENT = { signup: 'auth', menu: 'home', create: 'home', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'home', 'store-manage': 'menu', 'store-qr': 'menu', reservations: 'customers', sales: 'home', 'local-promo': 'home', 'ai-consult': 'home', pricing: 'menu', settings: 'menu' };
+  var TAB_OF = { home: 'home', create: 'create', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'customers', reservations: 'customers', sales: 'sales', menu: 'menu', settings: 'menu', 'store-manage': 'menu', 'store-qr': 'menu', pricing: 'menu', 'local-promo': 'home', 'ai-consult': 'home' };
+  var TITLES = { signup: '회원가입', menu: '전체메뉴', create: 'AI 제작', 'ad-maker': 'AI 광고 만들기', 'copy-writer': 'AI 홍보글 작성', shorts: 'AI 쇼츠 제작', sns: 'SNS 홍보', sms: '홍보 문자', coupons: '할인 쿠폰', customers: '단골고객 관리', 'store-manage': '매장 관리', 'store-qr': '앱 설치 QR · 스캔', reservations: '예약 관리', sales: '매출 분석', 'local-promo': '우리동네 홍보', 'ai-consult': 'AI 상담', pricing: '요금제·결제', settings: '설정' };
   var currentRoute = null;
 
   function parseHash() { return (location.hash || '').replace(/^#\/?/, '').split(/[?&]/)[0] || ''; }
@@ -321,8 +322,9 @@
     renderTopbar(r);
     var tab = TAB_OF[r] || '';
     $$('#bottomNav .nav-item').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
-    var sideMap = { home: 'home', create: 'create', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'customers', 'store-manage': 'store-manage', reservations: 'reservations', sales: 'sales', pricing: 'pricing', settings: 'settings', menu: 'menu' };
+    var sideMap = { home: 'home', create: 'create', 'ad-maker': 'create', 'copy-writer': 'create', shorts: 'create', sns: 'create', sms: 'create', coupons: 'create', customers: 'customers', 'store-manage': 'store-manage', 'store-qr': 'store-manage', reservations: 'reservations', sales: 'sales', pricing: 'pricing', settings: 'settings', menu: 'menu' };
     $$('#sideNav .sn-item').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-route') === sideMap[r]); });
+    if (r !== 'store-qr' && ui.sqrScanning) stopQrScan();
     window.scrollTo(0, 0);
     if (SCREEN_RENDER[r]) SCREEN_RENDER[r]();
     var u = curUser();
@@ -1688,6 +1690,292 @@
   }
 
   // ==========================================================================
+  // 앱 설치 QR · QR 스캔 (손님용 설치 QR 포스터 + 쿠폰/링크 QR 확인)
+  // ==========================================================================
+  var MOA_CONSUMER_URL = 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/';
+  function qrCfg() {
+    var d = sd();
+    if (!d.misc.qr || typeof d.misc.qr !== 'object') d.misc.qr = { target: 'moa', customUrl: '', msg: '' };
+    var q = d.misc.qr;
+    if (q.target !== 'boss' && q.target !== 'moa' && q.target !== 'custom') q.target = 'moa';
+    if (typeof q.customUrl !== 'string') q.customUrl = '';
+    if (typeof q.msg !== 'string') q.msg = '';
+    return q;
+  }
+  function defaultQrMsg(st) { return (st && st.name ? st.name : '매장') + ' 고객님, QR 찍고 우리동네 모아 설치하세요!'; }
+  function qrMsgText() { var st = curStore() || {}; return String(qrCfg().msg || '').trim() || defaultQrMsg(st); }
+  function qrInstallUrl() {
+    var st = curStore() || {};
+    var cfg = qrCfg();
+    if (cfg.target === 'custom') {
+      var u = String(cfg.customUrl || '').trim();
+      return /^https?:\/\/\S+$/i.test(u) ? u : '';
+    }
+    if (cfg.target === 'moa') return MOA_CONSUMER_URL + '?store=' + encodeURIComponent(st.name || '');
+    return D.APP.siteUrl + '?ref=' + encodeURIComponent(st.id || '');
+  }
+  function makeQrCanvas(url, size) {
+    var c = document.createElement('canvas'); c.width = size; c.height = size;
+    try { QR.draw(c, url, { quiet: 4, dark: '#0E1B33', light: '#FFFFFF' }); } catch (e) { console.error(e); }
+    return c;
+  }
+  function drawStoreQrPoster() {
+    var cv = $('#sqrPoster'); if (!cv) return;
+    var st = curStore(); if (!st) return;
+    var W = 1080, H = 1440, ctx = cv.getContext('2d');
+    var url = qrInstallUrl(), msg = qrMsgText(), storeName = st.name || '우리 매장';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    // 배경 + 브랜드 적색 테두리
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    strokeRR(ctx, 26, 26, W - 52, H - 52, 60, '#E51D36', 24);
+    // 상단 브랜드
+    var tg = qrCfg().target;
+    var topLabel = tg === 'moa' ? '우리동네 모아 · 매장 앱 설치 QR' : tg === 'boss' ? '사장님 AI · 매장 앱 설치 QR' : '매장 앱 설치 QR';
+    ctx.fillStyle = '#E51D36'; ctx.font = '900 40px ' + FONT_STACK;
+    var topSize = 40; ctx.font = '900 ' + topSize + 'px ' + FONT_STACK;
+    while (ctx.measureText(topLabel).width > W - 160 && topSize > 26) { topSize -= 2; ctx.font = '900 ' + topSize + 'px ' + FONT_STACK; }
+    ctx.fillText(topLabel, W / 2, 118);
+    // 매장명 크게
+    var nameFit = fitLines(ctx, storeName, W - 200, 2, 96, 52, '900');
+    ctx.fillStyle = '#1E293B';
+    var ny = 180 + nameFit.size;
+    nameFit.lines.forEach(function (ln) {
+      ctx.font = '900 ' + nameFit.size + 'px ' + FONT_STACK;
+      ctx.fillText(ln, W / 2, ny);
+      ny += Math.round(nameFit.size * 1.06);
+    });
+    // 안내 문구
+    var msgFit = fitLines(ctx, msg, W - 220, 2, 42, 28, '700');
+    ctx.fillStyle = '#334155';
+    var my = ny + 22 + msgFit.size * 0.7;
+    msgFit.lines.forEach(function (ln) {
+      ctx.font = '700 ' + msgFit.size + 'px ' + FONT_STACK;
+      ctx.fillText(ln, W / 2, my);
+      my += Math.round(msgFit.size * 1.3);
+    });
+    // QR 박스
+    var boxS = 640, boxX = (W - boxS) / 2, boxY = Math.min(556, Math.max(440, Math.round(my + 14)));
+    fillRR(ctx, boxX, boxY, boxS, boxS, 48, '#FFFFFF');
+    strokeRR(ctx, boxX, boxY, boxS, boxS, 48, '#E51D36', 12);
+    if (url) {
+      var qs = 572;
+      ctx.drawImage(makeQrCanvas(url, qs), boxX + (boxS - qs) / 2, boxY + (boxS - qs) / 2);
+    } else {
+      ctx.fillStyle = '#64748B'; ctx.font = '700 36px ' + FONT_STACK;
+      ctx.fillText('설치 주소를 입력해 주세요', W / 2, boxY + boxS / 2);
+    }
+    // 하단 안내 + URL
+    ctx.fillStyle = '#1E293B'; ctx.font = '900 42px ' + FONT_STACK;
+    ctx.fillText('카메라로 QR을 찍어 주세요', W / 2, boxY + boxS + 66);
+    if (url) {
+      var uFit = fitLines(ctx, url, W - 160, 2, 27, 19, '700');
+      ctx.fillStyle = '#64748B';
+      var uy = boxY + boxS + 112;
+      uFit.lines.forEach(function (ln) {
+        ctx.font = '700 ' + uFit.size + 'px ' + FONT_STACK;
+        ctx.fillText(ln, W / 2, uy);
+        uy += Math.round(uFit.size * 1.3);
+      });
+    }
+  }
+  function refreshQrPreview() {
+    var st = curStore(); if (!st) return;
+    var cfg = qrCfg();
+    var sel = $('#sqrTarget'); if (sel) sel.value = cfg.target;
+    var wrap = $('#sqrCustomWrap'); if (wrap) wrap.hidden = cfg.target !== 'custom';
+    var cu = $('#sqrCustomUrl'); if (cu && document.activeElement !== cu) cu.value = cfg.customUrl || '';
+    var msgEl = $('#sqrMsg');
+    if (msgEl) { msgEl.placeholder = defaultQrMsg(st); if (document.activeElement !== msgEl) msgEl.value = cfg.msg || ''; }
+    var url = qrInstallUrl();
+    var urlEl = $('#sqrUrl'); if (urlEl) urlEl.value = url || '';
+    var hint = $('#sqrUrlHint');
+    if (hint) {
+      hint.hidden = !!url;
+      hint.textContent = cfg.target === 'custom' ? 'https:// 로 시작하는 주소를 입력해 주세요. (예: 구글 플레이·앱스토어 링크)' : '';
+    }
+    var dl = $('#btnSqrPoster'); if (dl) dl.disabled = !url;
+    drawStoreQrPoster();
+  }
+  function findCouponByCode(code) {
+    var want = String(code || '').trim().toUpperCase().replace(/^BOSS-AI-COUPON:/, '');
+    var list = sd().coupons || [];
+    for (var i = 0; i < list.length; i++) if (String(list[i].code || '').toUpperCase() === want) return list[i];
+    return null;
+  }
+  function qrScanSupported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.BarcodeDetector);
+  }
+  function qrScanHint(msg) { var el = $('#sqrScanHint'); if (el) el.textContent = msg; }
+  function stopQrScan() {
+    ui.sqrScanning = false;
+    if (ui.sqrTimer) { clearTimeout(ui.sqrTimer); ui.sqrTimer = null; }
+    if (ui.sqrStream) { try { ui.sqrStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} ui.sqrStream = null; }
+    var v = $('#sqrVideo'); if (v) { try { v.pause(); } catch (e) {} try { v.srcObject = null; } catch (e) {} }
+    var wrap = $('#sqrCamWrap'); if (wrap) wrap.hidden = true;
+    var b1 = $('#btnSqrScan'), b2 = $('#btnSqrScanStop');
+    if (b1) b1.hidden = false;
+    if (b2) b2.hidden = true;
+  }
+  function qrScanFallback(msg) {
+    stopQrScan();
+    qrScanHint(msg || '이 브라우저에서는 실시간 카메라 QR 인식이 지원되지 않아요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요.');
+  }
+  async function startQrScan() {
+    if (ui.sqrScanning) return;
+    if (!qrScanSupported()) {
+      qrScanFallback();
+      toast('카메라 QR 스캔 미지원 — 사진 파일 또는 쿠폰 번호로 확인해 주세요.', 'err');
+      return;
+    }
+    try {
+      var formats = ['qr_code'];
+      try { var sf = await window.BarcodeDetector.getSupportedFormats(); if (sf && sf.length) formats = sf; } catch (e) {}
+      if (formats.indexOf('qr_code') < 0) {
+        qrScanFallback('이 브라우저는 QR 코드 인식을 지원하지 않아요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요.');
+        return;
+      }
+      var stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      ui.sqrStream = stream; ui.sqrScanning = true;
+      var video = $('#sqrVideo');
+      video.srcObject = stream;
+      try { await video.play(); } catch (e) {}
+      $('#sqrCamWrap').hidden = false;
+      $('#btnSqrScan').hidden = true;
+      $('#btnSqrScanStop').hidden = false;
+      qrScanHint('카메라를 쿠폰 QR에 맞춰 주세요…');
+      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      var tick = async function () {
+        if (!ui.sqrScanning) return;
+        try {
+          var codes = await detector.detect(video);
+          if (codes && codes.length && codes[0].rawValue) {
+            var val = codes[0].rawValue;
+            stopQrScan();
+            qrScanHint('QR을 읽었어요.');
+            handleQrValue(val);
+            return;
+          }
+        } catch (e) {}
+        if (ui.sqrScanning) ui.sqrTimer = setTimeout(tick, 300);
+      };
+      tick();
+    } catch (err) {
+      var nm = (err && err.name) || '';
+      if (nm === 'NotAllowedError' || nm === 'SecurityError') qrScanFallback('카메라 권한이 거부됐어요. 브라우저 설정에서 카메라를 허용하거나, 아래 [QR 사진 파일로 확인] / 쿠폰 번호 직접 입력을 이용해 주세요.');
+      else if (nm === 'NotFoundError' || nm === 'OverconstrainedError') qrScanFallback('사용할 수 있는 카메라를 찾지 못했어요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요.');
+      else qrScanFallback('카메라를 열지 못했어요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요.');
+    }
+  }
+  async function handleQrPhoto(file) {
+    if (!file) return;
+    if (!window.BarcodeDetector) {
+      qrScanHint('이 브라우저에서는 사진 속 QR 자동 인식이 지원되지 않아요. 아래 쿠폰 번호 직접 입력을 이용해 주세요.');
+      toast('사진 속 QR 인식 미지원 — 쿠폰 번호를 직접 입력해 주세요.', 'err');
+      return;
+    }
+    try {
+      var bmp = await createImageBitmap(file);
+      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      var codes = await detector.detect(bmp);
+      if (codes && codes.length && codes[0].rawValue) {
+        qrScanHint('사진에서 QR을 읽었어요.');
+        handleQrValue(codes[0].rawValue);
+        toast('QR 사진에서 값을 읽었어요.', 'ok');
+      } else {
+        qrScanHint('사진에서 QR을 찾지 못했어요. QR이 크게 보이도록 다시 찍거나 쿠폰 번호를 직접 입력해 주세요.');
+        toast('사진에서 QR을 찾지 못했어요.', 'err');
+      }
+    } catch (e) {
+      qrScanHint('사진을 읽지 못했어요. 다른 사진으로 다시 시도하거나 쿠폰 번호를 직접 입력해 주세요.');
+    }
+  }
+  function handleQrValue(raw) {
+    var val = String(raw == null ? '' : raw).trim();
+    if (!val) { toast('QR 값이 비어 있어요.', 'err'); return; }
+    var m = /^BOSS-AI-COUPON:\s*(.+)$/i.exec(val);
+    if (m) {
+      var code = m[1].trim().toUpperCase();
+      ui.sqrScan = { type: 'coupon', code: code, raw: val };
+      renderQrResult();
+      var cp = findCouponByCode(code);
+      toast(cp ? '쿠폰을 찾았어요: ' + cp.name : '이 매장에 등록된 쿠폰이 아니에요: ' + code, cp ? 'ok' : 'err');
+      var box = $('#sqrResult');
+      if (box && box.scrollIntoView) setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 80);
+      return;
+    }
+    if (/^https?:\/\/\S+$/i.test(val)) {
+      ui.sqrScan = { type: 'link', url: val, raw: val };
+      renderQrResult();
+      toast('링크 QR이에요. 안전한 주소인지 확인 후 열어 주세요.', 'ok');
+      return;
+    }
+    ui.sqrScan = { type: 'text', raw: val };
+    renderQrResult();
+    toast('사장님 AI 쿠폰 QR이 아닌 것 같아요.', 'err');
+  }
+  function renderQrResult() {
+    var box = $('#sqrResult'); if (!box) return;
+    var sc = ui.sqrScan;
+    if (!sc) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    if (sc.type === 'coupon') {
+      var cp = findCouponByCode(sc.code);
+      if (!cp) {
+        box.innerHTML = '<div class="qr-res-card"><div class="qr-res-head"><b>🎟️ 쿠폰 확인</b><span class="badge badge-red">쿠폰 없음</span></div>' +
+          '<div class="qr-res-name">이 매장에 등록된 쿠폰이 아니에요</div>' +
+          '<div class="qr-res-code">' + esc(sc.code) + '</div>' +
+          '<p class="hint" style="margin-top:8px">다른 매장 쿠폰이거나 이미 삭제된 쿠폰이에요. 쿠폰 번호를 다시 확인해 주세요.</p></div>';
+        return;
+      }
+      var t = D.COUPON_TYPE_MAP[cp.typeId] || D.COUPON_TYPES[0];
+      var s = couponStatus(cp);
+      var canUse = s.code === 'active';
+      var badge = s.code === 'active' ? '<span class="badge badge-green">사용 가능</span>' : s.code === 'used' ? '<span class="badge badge-red">사용 완료</span>' : s.code === 'expired' ? '<span class="badge badge-gray">기간 만료</span>' : '<span class="badge badge-orange">사용 예정</span>';
+      var condParts = [];
+      if (cp.minAmount) condParts.push('최소 구매 ' + won(cp.minAmount) + ' 이상');
+      condParts.push('사용기간 ' + (cp.startDate || '') + ' ~ ' + (cp.endDate || ''));
+      condParts.push('사용 ' + (Number(cp.usedCount) || 0) + '/' + (Number(cp.qty) || 1));
+      box.innerHTML = '<div class="qr-res-card" data-qr-coupon="' + esc(cp.code) + '">' +
+        '<div class="qr-res-head"><b>🎟️ ' + t.emoji + ' ' + esc(t.name) + ' 쿠폰</b>' + badge + '</div>' +
+        '<div class="qr-res-name">' + esc(cp.name) + '</div>' +
+        '<div class="qr-res-benefit">' + esc(cp.benefit) + '</div>' +
+        '<div class="qr-res-meta">' + condParts.map(esc).join(' · ') + (cp.cond ? '<br>' + esc(cp.cond) : '') + '</div>' +
+        '<div class="qr-res-code">' + esc(cp.code) + '</div>' +
+        '<div class="qr-res-acts"><button type="button" class="btn ' + (canUse ? 'btn-primary' : 'btn-outline') + ' btn-block" id="btnSqrCouponUse" data-act="sqr-coupon-use" data-id="' + cp.id + '"' + (canUse ? '' : ' disabled') + '>' + (canUse ? '✅ 쿠폰 사용 처리 (중복 방지)' : s.code === 'used' ? '사용 완료 · 중복 사용 불가' : esc(s.label)) + '</button></div>' +
+        (canUse ? '<p class="hint" style="margin-top:7px;text-align:center">누르면 이 쿠폰을 사용 처리하고 남은 수량을 1 줄여요.</p>' : '') +
+        '</div>';
+      return;
+    }
+    if (sc.type === 'link') {
+      var host = '';
+      try { host = new URL(sc.url).hostname; } catch (e) { host = ''; }
+      box.innerHTML = '<div class="qr-res-card"><div class="qr-res-head"><b>🔗 링크 QR</b><span class="badge badge-ext">외부 링크</span></div>' +
+        '<div class="qr-link-domain">' + esc(host || '링크') + '</div>' +
+        '<div class="copy-body">' + esc(sc.url) + '</div>' +
+        '<div class="notice notice-orange" style="margin-top:10px"><span class="ni">⚠️</span><div>외부 링크예요. <b>신뢰할 수 있는 주소인지 확인한 뒤</b> 열어 주세요. 이 앱에서 자동으로 열지 않습니다.</div></div>' +
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-outline" data-act="sqr-link-copy">📋 복사</button><button type="button" class="btn btn-primary" data-act="sqr-link-open">🔗 열기</button></div></div>';
+      return;
+    }
+    box.innerHTML = '<div class="qr-res-card"><div class="qr-res-head"><b>🔍 QR 값</b><span class="badge badge-gray">쿠폰·링크 아님</span></div>' +
+      '<div class="copy-body">' + esc(sc.raw) + '</div>' +
+      '<p class="hint" style="margin-top:8px">사장님 AI 쿠폰 QR(<b>BOSS-AI-COUPON:</b>) 또는 http(s) 링크가 아니에요.</p>' +
+      '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-outline" data-act="sqr-raw-copy">📋 복사</button></div></div>';
+  }
+  function renderStoreQr() {
+    var st = curStore(); if (!st) return;
+    refreshQrPreview();
+    qrScanHint(qrScanSupported()
+      ? '카메라로 쿠폰 QR을 스캔해 바로 사용 처리할 수 있어요. 카메라가 없으면 오른쪽 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용하세요.'
+      : '이 기기·브라우저에서는 실시간 카메라 QR 인식이 지원되지 않아요. 아래 [QR 사진 파일로 확인] 또는 쿠폰 번호 직접 입력을 이용해 주세요.');
+    renderQrResult();
+    if (ui.sqrFocus) {
+      var target = ui.sqrFocus === 'scan' ? '#sqrScanCard' : '#sqrInstallCard';
+      ui.sqrFocus = null;
+      setTimeout(function () { var el = $(target); if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 120);
+    }
+  }
+
+  // ==========================================================================
   // 단골고객 관리
   // ==========================================================================
   function revisitTargets() {
@@ -2504,6 +2792,62 @@
       save(); renderSnsQueue(); toast('삭제했어요.');
     },
 
+    // 앱 설치 QR · 스캔
+    'qr-open': function (t) { ui.sqrFocus = t.getAttribute('data-focus') || ''; go('store-qr'); },
+    'sqr-copy-url': function () {
+      var url = qrInstallUrl();
+      if (!url) { toast('먼저 설치 주소를 입력해 주세요.', 'err'); var el = $('#sqrCustomUrl'); if (el) el.focus(); return; }
+      copyText(url).then(function (ok) { toast(ok ? '설치 주소를 복사했어요.' : '복사에 실패했어요.', ok ? 'ok' : 'err'); });
+    },
+    'sqr-share-url': function () {
+      var url = qrInstallUrl();
+      if (!url) { toast('먼저 설치 주소를 입력해 주세요.', 'err'); return; }
+      var st = curStore() || {};
+      var text = qrMsgText();
+      if (navigator.share) {
+        navigator.share({ title: (st.name || '사장님 AI') + ' 앱 설치', text: text, url: url }).catch(function () {});
+      } else {
+        copyText(text + '\n' + url).then(function (ok) { toast(ok ? '공유 문구와 설치 주소를 복사했어요.' : '복사에 실패했어요.', ok ? 'ok' : 'err'); });
+      }
+    },
+    'sqr-download': function () {
+      var cv = $('#sqrPoster'); var st = curStore(); if (!cv || !st) return;
+      if (!qrInstallUrl()) { toast('먼저 설치 주소를 입력해 주세요.', 'err'); return; }
+      drawStoreQrPoster();
+      try { downloadDataUrl(cv.toDataURL('image/png'), '앱설치QR_' + safeFile(st.name) + '.png'); toast('인쇄용 QR 포스터 PNG를 저장했어요.', 'ok'); }
+      catch (e) { toast('포스터를 저장하지 못했어요.', 'err'); }
+    },
+    'sqr-scan-start': function () { startQrScan(); },
+    'sqr-scan-stop': function () { stopQrScan(); qrScanHint('스캔을 멈췄어요. 다시 스캔하거나 [QR 사진 파일로 확인] / 쿠폰 번호 직접 입력을 이용하세요.'); },
+    'sqr-photo': function () { var el = $('#sqrPhotoInput'); if (el) { el.value = ''; el.click(); } },
+    'sqr-manual': function () {
+      var el = $('#sqrManual'); var val = el ? el.value.trim() : '';
+      if (!val) { toast('쿠폰 번호를 입력해 주세요.', 'err'); if (el) el.focus(); return; }
+      var v = val;
+      if (!/^BOSS-AI-COUPON:/i.test(v) && !/^https?:\/\//i.test(v) && /^BA-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$/.test(v)) v = 'BOSS-AI-COUPON:' + v.toUpperCase();
+      if (el) el.value = '';
+      handleQrValue(v);
+    },
+    'sqr-coupon-use': function (t) {
+      useCoupon(t.getAttribute('data-id'));
+      renderQrResult();
+    },
+    'sqr-link-open': function () {
+      var sc = ui.sqrScan;
+      if (!sc || sc.type !== 'link') return;
+      var w = null;
+      try { w = window.open(sc.url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } } catch (e) { w = null; }
+      toast(w ? '새 탭에서 열었어요. 안전한 주소인지 확인하세요.' : '새 탭이 차단됐어요. [복사]를 눌러 브라우저 주소창에 붙여넣어 주세요.', w ? 'ok' : 'err');
+    },
+    'sqr-link-copy': function () {
+      var sc = ui.sqrScan; if (!sc || sc.type !== 'link') return;
+      copyText(sc.url).then(function (ok) { toast(ok ? '링크를 복사했어요.' : '복사에 실패했어요.', ok ? 'ok' : 'err'); });
+    },
+    'sqr-raw-copy': function () {
+      var sc = ui.sqrScan; if (!sc) return;
+      copyText(sc.raw || '').then(function (ok) { toast(ok ? 'QR 값을 복사했어요.' : '복사에 실패했어요.', ok ? 'ok' : 'err'); });
+    },
+
     // 문자
     'sms-generate': generateSms,
     'sms-copy': function () {
@@ -2739,6 +3083,7 @@
   SCREEN_RENDER.coupons = renderCoupons;
   SCREEN_RENDER.customers = renderCustomers;
   SCREEN_RENDER['store-manage'] = renderStoreManage;
+  SCREEN_RENDER['store-qr'] = renderStoreQr;
   SCREEN_RENDER.reservations = renderReservations;
   SCREEN_RENDER.sales = renderSales;
   SCREEN_RENDER['local-promo'] = renderLocalPromo;
@@ -2762,6 +3107,8 @@
     if (!id) return;
     if (id === 'authPhone' || id === 'resPhone' || id === 'suPhone') e.target.value = fmtPhone(e.target.value);
     if (id === 'stBizNo' || id === 'smBizNo' || id === 'suBizNo') e.target.value = fmtBizNo(e.target.value);
+    if (id === 'sqrMsg') { qrCfg().msg = e.target.value; refreshQrPreview(); }
+    if (id === 'sqrCustomUrl') { qrCfg().customUrl = e.target.value; refreshQrPreview(); }
   });
   document.addEventListener('change', function (e) {
     var el = e.target; if (!el || !el.id) return;
@@ -2779,6 +3126,15 @@
         .catch(function (err) { toast(err.message || '사진을 불러올 수 없어요.', 'err'); });
     } else if (el.id === 'cwCategory') {
       toggleMedicalBanner();
+    } else if (el.id === 'sqrTarget') {
+      qrCfg().target = el.value;
+      save(); refreshQrPreview();
+    } else if (el.id === 'sqrMsg' || el.id === 'sqrCustomUrl') {
+      save(); refreshQrPreview();
+    } else if (el.id === 'sqrPhotoInput') {
+      var fq = el.files && el.files[0];
+      if (fq) handleQrPhoto(fq);
+      el.value = '';
     } else if (el.id === 'suPhotoInput') {
       var f4 = el.files && el.files[0]; if (!f4) return;
       captureSignupStep();
