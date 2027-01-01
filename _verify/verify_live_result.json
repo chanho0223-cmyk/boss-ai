@@ -12,7 +12,7 @@
    "tag": "LIVE 390",
    "name": "라이브 홈 9개 영역·3열 메뉴·하단 5탭·넘침 0",
    "pass": true,
-   "detail": "{'hash': '#home', 'nav': ['홈', 'AI 제작', '고객관리', '매출', '전체메뉴'], 'aiCols': 3, 'opsCols': 3, 'banner': '사장님 AI 매장 홍보 사진 한 장으로 시작하는AI 매장 홍보 광고부터 홍보글까지 간편하게! AI 홍보물 만들기 🎨', 'welcome': '사장님, 안녕하세요!🍚 오리온 분식 무료회원 체험 사장님님남은 AI 이용량무료 요금제5회홍보글3회광고 이미지0편쇼츠0건문자💡 오늘의 AI 추', 'overflow': 0, 'icon': 192}"
+   "detail": "{'hash': '#home', 'nav': ['홈', 'AI 제작', '고객관리', '매출', '전체메뉴'], 'aiCols': 3, 'opsCols': 3, 'banner': '사장님 AI 매장 홍보 사진 한 장으로 시작하는AI 매장 홍보 광고부터 홍보글까지 간편하게! AI 홍보물 만들기 🎨', 'welcome': '사장님, 안녕하세요!🍚 오리온 분식 무료회원 체험 사장님남은 AI 이용량무료 요금제5회홍보글3회광고 이미지0편쇼츠0건문자💡 오늘의 AI 추천', 'overflow': 0, 'icon': 192}"
   },
   {
    "tag": "LIVE 390",
@@ -30,7 +30,7 @@
    "tag": "LIVE 390",
    "name": "라이브 쿠폰 발행 + QR 디코드 일치",
    "pass": true,
-   "detail": "{'decoded': 'BOSS-AI-COUPON:BA-9JYN-RSJJ', 'code': 'BA-9JYN-RSJJ'}"
+   "detail": "{'decoded': 'BOSS-AI-COUPON:BA-RFXH-34US', 'code': 'BA-RFXH-34US'}"
   },
   {
    "tag": "LIVE 390",
