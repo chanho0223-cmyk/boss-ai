@@ -1692,7 +1692,7 @@
   // ==========================================================================
   // 앱 설치 QR · QR 스캔 (손님용 설치 QR 포스터 + 쿠폰/링크 QR 확인)
   // ==========================================================================
-  var MOA_CONSUMER_URL = 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/';
+  var MOA_CONSUMER_URL = 'https://orionapp119.github.io/wooridongne-moa/consumer/';
   function qrCfg() {
     var d = sd();
     if (!d.misc.qr || typeof d.misc.qr !== 'object') d.misc.qr = { target: 'moa', customUrl: '', msg: '' };

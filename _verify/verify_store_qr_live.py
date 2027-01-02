@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""사장님 AI — 앱 설치 QR · QR 스캔(#store-qr) 라이브 검증 (https://chanho0223-cmyk.github.io/boss-ai/#store-qr)
+"""사장님 AI — 앱 설치 QR · QR 스캔(#store-qr) 라이브 검증 (https://orionapp119.github.io/boss-ai/#store-qr)
 - 390×844 모바일 + 980×2120 Android 인앱 WebView
 - 스크린샷: /workspace/browser/boss_ai_store_qr.png (390px 라이브, 인쇄용 설치 QR 화면)
 """
 import asyncio, base64, json, os, sys, urllib.parse
 from playwright.async_api import async_playwright
 
-LIVE = 'https://chanho0223-cmyk.github.io/boss-ai/'
+LIVE = 'https://orionapp119.github.io/boss-ai/'
 BROWSER_DIR = '/workspace/browser'
 OUT_JSON = '/workspace/work/boss-ai/_verify/verify_store_qr_live_result.json'
 ANDROID_UA = ('Mozilla/5.0 (Linux; Android 14; SM-S918N Build/UP1A.231005.007; wv) '
@@ -72,8 +72,8 @@ async def run_live_390(b):
       return { id: st.id, name: st.name, hash: location.hash, active: (document.querySelector('.screen.active')||{}).id, title: (document.querySelector('#topbar .subbar-title')||{}).textContent || '',
         target: document.getElementById('sqrTarget').value, opts: Array.from(document.querySelectorAll('#sqrTarget option')).map(o => o.value),
         url: document.getElementById('sqrUrl').value, msgPh: document.getElementById('sqrMsg').placeholder }; }""")
-    exp_moa = 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=' + urllib.parse.quote(st['name'], safe='')
-    exp_boss = 'https://chanho0223-cmyk.github.io/boss-ai/?ref=' + st['id']
+    exp_moa = 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=' + urllib.parse.quote(st['name'], safe='')
+    exp_boss = 'https://orionapp119.github.io/boss-ai/?ref=' + st['id']
     check(T, '라이브: 전체메뉴 → #store-qr 진입 · 기본 대상 = 우리동네 모아 손님 앱 주소 · 옵션 순서(모아→사장님 AI→직접 URL)', st['hash'] == '#store-qr' and st['active'] == 'screen-store-qr' and st['title'] == '앱 설치 QR · 스캔' and st['target'] == 'moa' and st['opts'] == ['moa', 'boss', 'custom'] and st['url'] == exp_moa, {'url': st['url'], 'opts': st['opts']})
     check(T, '라이브: 기본 안내 문구 "{매장명} 고객님, QR 찍고 우리동네 모아 설치하세요!"', st['msgPh'] == st['name'] + ' 고객님, QR 찍고 우리동네 모아 설치하세요!', st['msgPh'])
     dec = await poster_decode(pg)

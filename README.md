@@ -5,9 +5,9 @@
 
 | | 주소 |
 |---|---|
-| 본 앱 (배포 후) | https://chanho0223-cmyk.github.io/boss-ai/ |
-| 관리자 페이지 | https://chanho0223-cmyk.github.io/boss-ai/admin/ |
-| 저장소 | https://github.com/chanho0223-cmyk/boss-ai |
+| 본 앱 (배포 후) | https://orionapp119.github.io/boss-ai/ |
+| 관리자 페이지 | https://orionapp119.github.io/boss-ai/admin/ |
+| 저장소 | https://github.com/orionapp119/boss-ai |
 
 - **운영회사**: 주식회사 오리온웍스 / ORION WORKS *(설계서 표기 기준 — 아래 "법인명 확인 메모" 참고)*
 - **원본 설계서**: [`DESIGN_SPEC.md`](./DESIGN_SPEC.md)
@@ -73,7 +73,7 @@
 | **AI 홍보글 (`#copy-writer`)** | 채널 12종(네이버 블로그·카페·인스타·페북·카톡·문자·유튜브·틱톡·쇼핑몰·매장소개·키워드·해시태그) × 길이 3 × 스타일 4. 채널별 최적 포맷·검색 키워드·해시태그 생성. **병원·의원 선택 시 의료광고 법규 주의 배너** 자동 표시 및 과장 표현 배제. 카드별/전체 복사(클립보드+토스트), 보관함 저장, **월 한도 차감** |
 | **AI 쇼츠 (`#shorts`)** | 2단계 안내 + 스토리보드/대본 미리보기 생성(15/30/60초, 9:16·1:1·16:9, 장면별 자막·화면 지시) · 대본 복사. 동영상 렌더링·AI 음성·자막·BGM은 `[외부 연동 필요]` — 미리보기는 한도 미차감 |
 | **SNS 홍보 (`#sns`)** | **투트랙 스위처** — **트랙 A** `사장님 AI` 공식 채널 노출(무료·베이직 기본 제공): 계정 연결 없이 공식 유튜브·인스타·틱톡·구글 블로그에 매장 소개를 `공식 채널 소개 신청` → `snsQueue`에 `공식 채널 신청` 상태로 기록 + `[운영 서버 연동 전 시뮬레이션]` 1줄 안내 · **트랙 B** 내 계정 직접 연결(프리미엄 이상 권장): 무료·베이직이면 `프리미엄 추천` 배지 + `#pricing` 바로가기·`내 계정 연결하기 [외부 연동]`(OAuth 1회 연결 안내 시트). **채널 카드 8종** — 구글 블로그(Blogger) 신규 · 네이버 블로그 원터치 **`복사 + 블로그 열기`**(현재/최근 홍보글 클립보드 복사 + `https://blog.naver.com/` 새 탭) · 유튜브 쇼츠 · 인스타그램 릴스 · 틱톡 · 페이스북 페이지 · 네이버 카페 · 카카오톡 채널 · 문구 복사 · 광고 이미지 PNG 저장 · 자동 가능 7개 채널만 `예약 게시 [외부 연동]` · 예약·신청 대기열 로컬 저장(최대 20건) |
-| **앱 설치 QR · 스캔 (`#store-qr`)** | **① 손님용 앱 설치 QR** — 대상 주소 3종(기본 **`우리동네 모아` 손님 앱** `https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store={storeName}` · `사장님 AI` `https://chanho0223-cmyk.github.io/boss-ai/?ref={storeId}` · 직접 URL/스토어 링크) · 안내 문구 기본 `"{매장명} 고객님, QR 찍고 우리동네 모아 설치하세요!"` · 기존 `assets/qr.js`로 실제 스캔 가능한 QR을 그린 **1080×1440 인쇄용 포스터 PNG**(적색 `#E51D36` 테두리 · 매장명 크게 · 안내 문구 · 중앙 QR · 하단 URL) 생성·다운로드 · 주소 복사/공유 · **② QR 스캔** — `getUserMedia(facingMode: environment)` + `BarcodeDetector` 실시간 스캔(미지원·권한 거부 시 친절한 안내 + `QR 사진 파일`/`쿠폰 번호 직접 입력` 폴백) · `BOSS-AI-COUPON:` QR → 쿠폰 조회 + **`사용 처리`(중복 방지)** · `http(s)` 링크 QR → 도메인·URL 안전 미리보기 + `열기`/`복사`(자동으로 열지 않음) · 그 밖의 값 → 원문 표시·복사 |
+| **앱 설치 QR · 스캔 (`#store-qr`)** | **① 손님용 앱 설치 QR** — 대상 주소 3종(기본 **`우리동네 모아` 손님 앱** `https://orionapp119.github.io/wooridongne-moa/consumer/?store={storeName}` · `사장님 AI` `https://orionapp119.github.io/boss-ai/?ref={storeId}` · 직접 URL/스토어 링크) · 안내 문구 기본 `"{매장명} 고객님, QR 찍고 우리동네 모아 설치하세요!"` · 기존 `assets/qr.js`로 실제 스캔 가능한 QR을 그린 **1080×1440 인쇄용 포스터 PNG**(적색 `#E51D36` 테두리 · 매장명 크게 · 안내 문구 · 중앙 QR · 하단 URL) 생성·다운로드 · 주소 복사/공유 · **② QR 스캔** — `getUserMedia(facingMode: environment)` + `BarcodeDetector` 실시간 스캔(미지원·권한 거부 시 친절한 안내 + `QR 사진 파일`/`쿠폰 번호 직접 입력` 폴백) · `BOSS-AI-COUPON:` QR → 쿠폰 조회 + **`사용 처리`(중복 방지)** · `http(s)` 링크 QR → 도메인·URL 안전 미리보기 + `열기`/`복사`(자동으로 열지 않음) · 그 밖의 값 → 원문 표시·복사 |
 | **홍보 문자 (`#sms`)** | AI 문구 생성 + **`[광고]` 표시·`무료수신거부` 문구 자동 삽입**, 국내 문자 기준 바이트 계산(EUC-KR 계열 2바이트), 90바이트 초과 시 LMS 자동 전환, 복사, 실제 발송은 `[외부 연동 필요]` 안내 |
 | **할인 쿠폰 (`#coupons`)** | 쿠폰 10종(정액/정률/첫 방문/재방문/생일/무료 증정/공동구매/시간대별/선착순/단골 전용), 발행 수량·사용기간·최소 구매금액·조건 → **고유번호(`BA-XXXX-XXXX`) + 순수 JS QR 생성기(`assets/qr.js`)로 실제 스캔 가능한 QR** · 사용 처리(수량 소진 시 버튼 비활성 + 핸들러에서도 **중복 사용 차단**) · 공유 문구 복사 · 필터(전체/사용 가능/사용 완료) |
 | **단골고객 (`#customers`)** | 고객 추가·수정·삭제, 등급 5종(신규/일반/단골/VIP/이탈위험), 최근 방문일, 메모, 수신동의 토글, **재방문 AI 추천**(3주 이상 미방문·이탈위험 고객에게 보낼 문구 생성·복사) |
@@ -213,7 +213,7 @@ work/boss-ai/
   - 980×2120 Android WebView: `moa-wide-mobile` 활성·zoom 2.513·오른쪽 여백 0px·모바일 레이아웃 유지·콘솔 에러 0
   - 1280×800 PC: 사이드바·3단 배치(본문 + AI 추천/이용량/오늘 일정)·하단탭 숨김·관리자 대시보드(지표 8종+비용 5종+그래프)·회원 검색/요금제 변경/이용 제한·요금제 수정 → 본 앱 `#pricing` 반영·공지 등록 → 앱 홈 반영·단가 수정 → **CSV 4종 실제 다운로드(UTF-8 BOM)**
 
-### 배포 후 라이브 검증 (`_verify/verify_live.py`, https://chanho0223-cmyk.github.io/boss-ai/)
+### 배포 후 라이브 검증 (`_verify/verify_live.py`, https://orionapp119.github.io/boss-ai/)
 - **결과: 14 / 14 통과 · 콘솔 에러 0** (`_verify/verify_live_result.json`)
   - 390: 라이브 스플래시 → 체험 계정 홈(3열 메뉴·하단 5탭·넘침 0) → 광고 이미지 Canvas 1080×1080(한도 1/3) → 홍보글 2채널(1/5) → 쿠폰 발행·QR 실제 디코드 일치 → 요금제 4종·프리미엄 추천
   - 1280: PC 3단 레이아웃 → 관리자 대시보드(지표 8·비용 5·그래프 12·샘플 띠) → CSV 다운로드 → 요금제 수정(베이직 10,900원/이미지 17회)이 앱 `#pricing`에 반영
@@ -225,7 +225,7 @@ work/boss-ai/
 - **390×844**: 투트랙 스위처 2탭(트랙 A 기본 · 트랙 B `프리미엄 추천` 배지) → 트랙 A 설명·공식 채널 4종 칩·`공식 채널 소개 신청` → 클릭 시 `snsQueue`에 `kind:official`·`status:'공식 채널 신청'` 기록 + `[운영 서버 연동 전 시뮬레이션]` 안내(재신청 시 중복 없이 갱신) → 트랙 B 전환·`#pricing` 바로가기·복귀 시 선택 유지 → 구글 블로그(Blogger) 카드·`예약 게시 [외부 연동]` → 네이버 블로그 `복사 + 블로그 열기`(클립보드 자동 복사 + `https://blog.naver.com/` 새 탭 + 토스트, 빈 입력 시 최근/기본 홍보글 폴백) → 가로 넘침 0px · 콘솔 에러 0
 - **980×2120 Android WebView**: `moa-wide-mobile` zoom 2.513 · 오른쪽 여백 0px · 트랙 A/B 전환 · 구글 블로그 카드 · 네이버 원터치 버튼(44px+) · 공식 채널 신청 기록 · 넘침 0 · 콘솔 에러 0
 - **1280×800 PC**: `desktop-layout` · 스위처 2탭(378px 카드) · 채널 카드 8개(구글 블로그 포함) · 가로 넘침 0px · 콘솔 에러 0
-- **결과: 로컬 35 / 35 통과** (`_verify/verify_sns_v2_result.json`)<br>**라이브 12 / 12 통과** (`_verify/verify_sns_v2_live.py` → `_verify/verify_sns_v2_live_result.json`, https://chanho0223-cmyk.github.io/boss-ai/#sns · GitHub Pages `built` 확인 후 재검증, 390·980 동일 항목 + 원터치 클립보드 복사·`https://blog.naver.com/` 새 탭)
+- **결과: 로컬 35 / 35 통과** (`_verify/verify_sns_v2_result.json`)<br>**라이브 12 / 12 통과** (`_verify/verify_sns_v2_live.py` → `_verify/verify_sns_v2_live_result.json`, https://orionapp119.github.io/boss-ai/#sns · GitHub Pages `built` 확인 후 재검증, 390·980 동일 항목 + 원터치 클립보드 복사·`https://blog.naver.com/` 새 탭)
 
 ### 앱 설치 QR · 스캔 검증 (`_verify/verify_store_qr.py`, 로컬 · 라이브)
 - 스크립트: `work/boss-ai/_verify/verify_store_qr.py` · 결과: `work/boss-ai/_verify/verify_store_qr_result.json`
@@ -234,7 +234,7 @@ work/boss-ai/
   - ① 설치 QR: 기본 대상 `우리동네 모아`(`?store={storeName}`) → **포스터 Canvas의 QR을 OpenCV로 실제 디코드해 URL 일치** · 옵션 순서(모아 → 사장님 AI → 직접 URL) · `사장님 AI`(?ref={storeId}) 디코드 일치 · 직접 URL 입력 시 빈 값 안내·다운로드 비활성 → URL 입력 후 디코드 일치 · 안내 문구 변경 즉시 포스터 반영·저장 · **포스터 PNG 다운로드(1080×1440 · 파일 속 QR 디코드 일치)** · 주소 복사(클립보드)
   - ② 스캔: 카메라 미지원/권한 거부(NotAllowedError 스텁) 시 폴백 안내 · **사진 파일 폴백**(BarcodeDetector 스텁 → 쿠폰 조회 → 사용 처리) · QR 없는 사진 안내 · 쿠폰 번호 직접 입력(`BA-XXXX-XXXX`·`BOSS-AI-COUPON:` 접두사 모두) → 쿠폰 조회 → 사용 처리 → 2/2 사용 완료·버튼 비활성·재스캔 시 `usedCount` 유지(중복 방지) · 없는 쿠폰 → 쿠폰 없음 · `http(s)` 링크 QR → 도메인·URL 미리보기 + 복사·열기 · 기타 값 → 원문 표시
   - 390×844 가로 넘침 0px · 콘솔 에러 0 / 980×2120 WebView `moa-wide-mobile` zoom 2.513 · 여백 0px · 포스터 디코드 일치 · 콘솔 에러 0
-- **라이브 15 / 15 통과** (`_verify/verify_store_qr_live.py` → `_verify/verify_store_qr_live_result.json`, https://chanho0223-cmyk.github.io/boss-ai/#store-qr · GitHub Pages `built` 확인 후 재검증): 390·980 모두 기본 대상 `우리동네 모아` 포스터 QR 디코드 일치 · 주소 복사 · 사장님 AI·직접 URL 전환 · 포스터 PNG 다운로드(파일 속 QR 일치) · 카메라 미지원 폴백 안내 · 쿠폰 직접 입력→사용 처리→재스캔 중복 차단 · 링크 QR 미리보기/열기 · 넘침 0 · 콘솔 에러 0
+- **라이브 15 / 15 통과** (`_verify/verify_store_qr_live.py` → `_verify/verify_store_qr_live_result.json`, https://orionapp119.github.io/boss-ai/#store-qr · GitHub Pages `built` 확인 후 재검증): 390·980 모두 기본 대상 `우리동네 모아` 포스터 QR 디코드 일치 · 주소 복사 · 사장님 AI·직접 URL 전환 · 포스터 PNG 다운로드(파일 속 QR 일치) · 카메라 미지원 폴백 안내 · 쿠폰 직접 입력→사용 처리→재스캔 중복 차단 · 링크 QR 미리보기/열기 · 넘침 0 · 콘솔 에러 0
 
 ### 스크린샷 (`/workspace/browser/`)
 | 파일 | 내용 |
@@ -258,11 +258,11 @@ work/boss-ai/
 ## 11. 배포 방법
 
 ```
-# 저장소(chanho0223-cmyk/boss-ai) 생성 후
+# 저장소(orionapp119/boss-ai) 생성 후
 cd work/boss-ai
 git push origin main
 git subtree push --prefix . origin gh-pages     # 또는 gh-pages 브랜치로 배포
-gh api repos/chanho0223-cmyk/boss-ai/pages -X POST -f "source[branch]=gh-pages" -f "source[path]=/"
+gh api repos/orionapp119/boss-ai/pages -X POST -f "source[branch]=gh-pages" -f "source[path]=/"
 ```
 
 - 정적 파일만으로 동작하므로 별도 빌드 과정이 없다. `index.html` · `admin/index.html`은 상대 경로(`assets/…`, `../assets/…`)만 사용한다.

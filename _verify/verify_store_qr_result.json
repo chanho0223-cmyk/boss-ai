@@ -24,7 +24,7 @@
    "tag": "QR 390",
    "name": "1번 기본 대상 = 우리동네 모아 손님 앱 설치 주소 (?store={storeName}) · 옵션 순서(모아 → 사장님 AI → 직접 URL)",
    "pass": true,
-   "detail": "{'st': {'id': 'st_demo', 'name': '오리온 분식', 'target': 'moa', 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'msgPh': '오리온 분식 고객님, QR 찍고 우리동네 모아 설치하세요!', 'posterW': 1080, 'posterH': 1440, 'dlDisabled': False}, 'opts': [{'v': 'moa', 't': '우리동네 모아 손님 앱 설치 주소 (기본)'}, {'v': 'boss', 't': '사장님 AI 앱 설치 주소'}, {'v': 'custom', 't': '직접 URL 입력 (스토어 링크 등)'}]}"
+   "detail": "{'st': {'id': 'st_demo', 'name': '오리온 분식', 'target': 'moa', 'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'msgPh': '오리온 분식 고객님, QR 찍고 우리동네 모아 설치하세요!', 'posterW': 1080, 'posterH': 1440, 'dlDisabled': False}, 'opts': [{'v': 'moa', 't': '우리동네 모아 손님 앱 설치 주소 (기본)'}, {'v': 'boss', 't': '사장님 AI 앱 설치 주소'}, {'v': 'custom', 't': '직접 URL 입력 (스토어 링크 등)'}]}"
   },
   {
    "tag": "QR 390",
@@ -36,19 +36,19 @@
    "tag": "QR 390",
    "name": "인쇄용 포스터 Canvas QR 실제 디코드 = 우리동네 모아 손님 앱 설치 주소(기본)",
    "pass": true,
-   "detail": "{'decoded': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'expect': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
+   "detail": "{'decoded': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'expect': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
   },
   {
    "tag": "QR 390",
    "name": "설치 주소 복사 버튼 → 클립보드에 설치 주소",
    "pass": true,
-   "detail": "https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
+   "detail": "https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
   },
   {
    "tag": "QR 390",
    "name": "2번 대상 선택: 사장님 AI 앱 주소 → 포스터 QR 디코드 일치",
    "pass": true,
-   "detail": "{'url': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo', 'decoded': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo'}"
+   "detail": "{'url': 'https://orionapp119.github.io/boss-ai/?ref=st_demo', 'decoded': 'https://orionapp119.github.io/boss-ai/?ref=st_demo'}"
   },
   {
    "tag": "QR 390",
@@ -78,7 +78,7 @@
    "tag": "QR 390",
    "name": "대상 되돌림(우리동네 모아 기본) → 포스터 QR 원복",
    "pass": true,
-   "detail": "https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
+   "detail": "https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
   },
   {
    "tag": "QR 390",
@@ -186,13 +186,13 @@
    "tag": "QR 980 WebView",
    "name": "980 WebView: moa-wide-mobile · zoom 2.3~2.7 · 오른쪽 여백 0px · #store-qr 카드 표시",
    "pass": true,
-   "detail": "{'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'rightGap': -0.0, 'overflow': 0, 'hash': '#store-qr', 'poster': True, 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'scanCard': True, 'installCard': True}"
+   "detail": "{'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'rightGap': -0.0, 'overflow': 0, 'hash': '#store-qr', 'poster': True, 'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'scanCard': True, 'installCard': True}"
   },
   {
    "tag": "QR 980 WebView",
    "name": "980 WebView: 포스터 QR 디코드 일치 · 콘솔 에러 0",
    "pass": true,
-   "detail": "{'dec': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'errs': []}"
+   "detail": "{'dec': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'errs': []}"
   }
  ]
 }

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""사장님 AI — 배포 라이브 스모크 검증 (https://chanho0223-cmyk.github.io/boss-ai/)"""
+"""사장님 AI — 배포 라이브 스모크 검증 (https://orionapp119.github.io/boss-ai/)"""
 import asyncio, base64, io, json, os, sys
 from playwright.async_api import async_playwright
 from PIL import Image
 
-LIVE = 'https://chanho0223-cmyk.github.io/boss-ai/'
+LIVE = 'https://orionapp119.github.io/boss-ai/'
 ADMIN = LIVE + 'admin/'
 ANDROID_UA = ('Mozilla/5.0 (Linux; Android 14; SM-S918N Build/UP1A.231005.007; wv) '
               'AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 '

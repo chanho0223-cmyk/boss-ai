@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""사장님 AI — SNS 홍보 투트랙(v2) 라이브 검증 (https://chanho0223-cmyk.github.io/boss-ai/#sns)
+"""사장님 AI — SNS 홍보 투트랙(v2) 라이브 검증 (https://orionapp119.github.io/boss-ai/#sns)
 - 390×844 모바일: 트랙 A/B 전환 · 공식 채널 소개 신청 기록 · 구글 블로그(Blogger) 카드 · 네이버 블로그 원터치 '복사 + 블로그 열기'
 - 980×2120 Android 인앱 WebView
 - 스크린샷: /workspace/browser/boss_ai_sns_v2.png (390px 라이브)
@@ -7,7 +7,7 @@
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
-LIVE = 'https://chanho0223-cmyk.github.io/boss-ai/'
+LIVE = 'https://orionapp119.github.io/boss-ai/'
 BROWSER_DIR = '/workspace/browser'
 OUT_JSON = '/workspace/work/boss-ai/_verify/verify_sns_v2_live_result.json'
 ANDROID_UA = ('Mozilla/5.0 (Linux; Android 14; SM-S918N Build/UP1A.231005.007; wv) '

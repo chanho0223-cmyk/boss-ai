@@ -6,7 +6,7 @@
    "tag": "LIVE QR 390",
    "name": "라이브: 전체메뉴 → #store-qr 진입 · 기본 대상 = 우리동네 모아 손님 앱 주소 · 옵션 순서(모아→사장님 AI→직접 URL)",
    "pass": true,
-   "detail": "{'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'opts': ['moa', 'boss', 'custom']}"
+   "detail": "{'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'opts': ['moa', 'boss', 'custom']}"
   },
   {
    "tag": "LIVE QR 390",
@@ -18,19 +18,19 @@
    "tag": "LIVE QR 390",
    "name": "라이브: 인쇄용 포스터 QR 실제 디코드 = 우리동네 모아 설치 주소",
    "pass": true,
-   "detail": "{'decoder': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'expect': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
+   "detail": "{'decoder': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'expect': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
   },
   {
    "tag": "LIVE QR 390",
    "name": "라이브: 설치 주소 복사 → 클립보드 일치",
    "pass": true,
-   "detail": "https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
+   "detail": "https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D"
   },
   {
    "tag": "LIVE QR 390",
    "name": "라이브: 사장님 AI 대상 선택 → 주소·QR 디코드 일치",
    "pass": true,
-   "detail": "{'url2': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo', 'dec': 'https://chanho0223-cmyk.github.io/boss-ai/?ref=st_demo'}"
+   "detail": "{'url2': 'https://orionapp119.github.io/boss-ai/?ref=st_demo', 'dec': 'https://orionapp119.github.io/boss-ai/?ref=st_demo'}"
   },
   {
    "tag": "LIVE QR 390",
@@ -84,13 +84,13 @@
    "tag": "LIVE QR 390",
    "name": "스크린샷 browser/boss_ai_store_qr.png 저장(390px 라이브 인쇄용 설치 QR)",
    "pass": true,
-   "detail": "{'w': 390, 'h': 1420, 'overflow': 0, 'target': 'moa', 'poster': True, 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
+   "detail": "{'w': 390, 'h': 1420, 'overflow': 0, 'target': 'moa', 'poster': True, 'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D'}"
   },
   {
    "tag": "LIVE QR 980",
    "name": "라이브 980 WebView: moa-wide-mobile · zoom 2.3~2.7 · 여백 0px · 기본 우리동네 모아 QR 디코드 일치 · 넘침 0 · 콘솔 에러 0",
    "pass": true,
-   "detail": "{'wv': {'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'hash': '#store-qr', 'overflow': 0, 'target': 'moa', 'url': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'poster': True, 'scanCard': True}, 'dec': 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'errs': []}"
+   "detail": "{'wv': {'cls': 'moa-is-mobile layout-mobile moa-wide-mobile', 'zoom': 2.513, 'appRight': 980, 'hash': '#store-qr', 'overflow': 0, 'target': 'moa', 'url': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'poster': True, 'scanCard': True}, 'dec': 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=%EC%98%A4%EB%A6%AC%EC%98%A8%20%EB%B6%84%EC%8B%9D', 'errs': []}"
   }
  ]
 }

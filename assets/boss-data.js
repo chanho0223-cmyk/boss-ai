@@ -12,7 +12,7 @@
     slogan: '홍보는 AI에게, 사장님은 매출에 집중하세요!',
     company: '주식회사 오리온웍스',
     version: '1.0.0',
-    siteUrl: 'https://chanho0223-cmyk.github.io/boss-ai/'
+    siteUrl: 'https://orionapp119.github.io/boss-ai/'
   };
 
   // ---------- 업종 20 (설계서 6번) ----------

@@ -128,8 +128,8 @@ async def run_390(b):
     st0 = await pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('boss_ai_v1')); const st = s.stores.find(x => x.id === s.currentStoreId);
       return { id: st.id, name: st.name, target: document.getElementById('sqrTarget').value, url: document.getElementById('sqrUrl').value, msgPh: document.getElementById('sqrMsg').placeholder,
         posterW: document.getElementById('sqrPoster').width, posterH: document.getElementById('sqrPoster').height, dlDisabled: document.getElementById('btnSqrPoster').disabled }; }""")
-    exp_boss = 'https://chanho0223-cmyk.github.io/boss-ai/?ref=' + st0['id']
-    exp_moa = 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/?store=' + urllib.parse.quote(st0['name'], safe='')
+    exp_boss = 'https://orionapp119.github.io/boss-ai/?ref=' + st0['id']
+    exp_moa = 'https://orionapp119.github.io/wooridongne-moa/consumer/?store=' + urllib.parse.quote(st0['name'], safe='')
     opts = await pg.evaluate("Array.from(document.querySelectorAll('#sqrTarget option')).map(o => ({ v: o.value, t: o.textContent.trim() }))")
     check(T, '1번 기본 대상 = 우리동네 모아 손님 앱 설치 주소 (?store={storeName}) · 옵션 순서(모아 → 사장님 AI → 직접 URL)', st0['target'] == 'moa' and st0['url'] == exp_moa and [o['v'] for o in opts] == ['moa', 'boss', 'custom'] and '우리동네 모아' in opts[0]['t'] and '기본' in opts[0]['t'], {'st': st0, 'opts': opts})
     check(T, '기본 안내 문구: "{매장명} 고객님, QR 찍고 우리동네 모아 설치하세요!"', st0['msgPh'] == st0['name'] + ' 고객님, QR 찍고 우리동네 모아 설치하세요!' and st0['posterW'] == 1080 and st0['posterH'] == 1440 and not st0['dlDisabled'], st0['msgPh'])
